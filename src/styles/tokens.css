@@ -67,6 +67,8 @@
   --my-rule: #b9ceca;
   --my-feature: #82bcae;
   --my-feature-ink: #14302e;
+  --my-footer-surface: #82bcae;
+  --my-footer-ink: #14302e;
   --my-work: #a9d9d0;
   --my-work-ink: #132f2d;
   --my-work-rule: #608f86;
@@ -140,6 +142,8 @@
   --my-rule: #54716e;
   --my-feature: #a9d9d0;
   --my-feature-ink: #132f2d;
+  --my-footer-surface: #a9d9d0;
+  --my-footer-ink: #132f2d;
   --my-work: #143a3b;
   --my-work-ink: #eefbf8;
   --my-work-rule: #678f89;

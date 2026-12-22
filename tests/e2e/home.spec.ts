@@ -13,6 +13,7 @@ test("shows the portfolio and its sections", async ({ page }) => {
 
   for (const name of [
     "Experience",
+    "Education",
     "Case Studies",
     "About Me",
     "Skills",
@@ -27,7 +28,7 @@ test("shows the portfolio and its sections", async ({ page }) => {
   await expect(page.getByRole("contentinfo")).toBeVisible();
 });
 
-test("stacks Work and Education under one Experience timeline", async ({
+test("renders an independent Education section after Experience", async ({
   page,
 }) => {
   await page.goto("/");
@@ -38,13 +39,15 @@ test("stacks Work and Education under one Experience timeline", async ({
     name: "Work",
     exact: true,
   });
-  const education = experience.getByRole("heading", {
-    level: 3,
+  const educationSection = page.locator("#education-section");
+  const education = educationSection.getByRole("heading", {
+    level: 2,
     name: "Education",
     exact: true,
   });
   await expect(work).toBeVisible();
   await expect(education).toBeVisible();
+  await expect(experience.locator("#education-section")).toHaveCount(0);
 
   // Both sections are present at once; there are no tabs to switch between.
   await expect(page.getByRole("tab")).toHaveCount(0);
@@ -61,8 +64,8 @@ test("stacks Work and Education under one Experience timeline", async ({
     }),
   ).toBeVisible();
   await expect(
-    experience.getByRole("heading", {
-      level: 4,
+    educationSection.getByRole("heading", {
+      level: 3,
       name: "Bachelor of Computer Science",
       exact: true,
     }),
@@ -82,7 +85,9 @@ test("uses spaced ASCII hyphens in experience and education dates", async ({
 }) => {
   await page.goto("/");
   const experience = page.locator("#experience-section");
-  const text = await experience.innerText();
+  const education = page.locator("#education-section");
+  const sections = experience.or(education);
+  const text = (await sections.allInnerTexts()).join(" ");
 
   expect(text).not.toMatch(/[\u2013\u2014]/);
   for (const date of [
@@ -94,7 +99,7 @@ test("uses spaced ASCII hyphens in experience and education dates", async ({
     "2020 - 2024",
     "2017 - 2020",
   ]) {
-    await expect(experience.getByText(date, { exact: true })).toBeVisible();
+    await expect(sections.getByText(date, { exact: true })).toBeVisible();
   }
 });
 
@@ -104,7 +109,9 @@ test("shows the Datacakra roles and evidence without expanding anything", async 
   await page.goto("/");
   const datacakra = page
     .locator("#experience-section article")
-    .filter({ has: page.getByRole("heading", { level: 3, name: "Datacakra" }) });
+    .filter({
+      has: page.getByRole("heading", { level: 3, name: "Datacakra" }),
+    });
 
   await expect(datacakra.locator("details")).toHaveCount(0);
   await expect(datacakra.getByText("Contracted to Bank BTN")).toBeVisible();
@@ -158,11 +165,15 @@ test("keeps non-featured entry text visible and toggles bullets with the keyboar
   await expect(
     octoscript.getByRole("heading", { level: 3, name: "Frontend Developer" }),
   ).toBeVisible();
-  await expect(octoscript.getByText("Octoscript", { exact: true })).toBeVisible();
+  await expect(
+    octoscript.getByText("Octoscript", { exact: true }),
+  ).toBeVisible();
   await expect(octoscript.getByText("Project Based")).toBeVisible();
   await expect(octoscript.getByText("Oct 2024 - Feb 2025")).toBeVisible();
   await expect(
-    octoscript.getByText(/Led the end-to-end frontend development of Twostrap\.id/),
+    octoscript.getByText(
+      /Led the end-to-end frontend development of Twostrap\.id/,
+    ),
   ).toBeVisible();
   await expect(octoscript.getByText("Bandung, Indonesia")).toBeVisible();
   await expect(octoscript.getByText(/Stack:/)).toBeVisible();
@@ -174,9 +185,7 @@ test("keeps non-featured entry text visible and toggles bullets with the keyboar
   await expect(summary).toHaveAccessibleName(
     "Details for Frontend Developer at Octoscript: Read more",
   );
-  await expect(
-    octoscript.getByText(/Twostrap\.id now serves/),
-  ).toBeHidden();
+  await expect(octoscript.getByText(/Twostrap\.id now serves/)).toBeHidden();
   const listHtml = await details.locator("ul").evaluate((ul) => ul.innerHTML);
   expect(listHtml).toContain("over 1,300 users");
   expect(listHtml).toContain("HttpOnly cookie");
@@ -203,7 +212,9 @@ test("keeps non-featured entry text visible and toggles bullets with the keyboar
   await expect(
     octoscript.getByRole("heading", { level: 3, name: "Frontend Developer" }),
   ).toBeVisible();
-  await expect(octoscript.getByText(/Led the end-to-end frontend development/)).toBeVisible();
+  await expect(
+    octoscript.getByText(/Led the end-to-end frontend development/),
+  ).toBeVisible();
 
   // Collapse again with Space; the bullets hide and the summary returns.
   await page.keyboard.press("Space");

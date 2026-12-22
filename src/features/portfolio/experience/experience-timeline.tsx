@@ -38,9 +38,9 @@ export function EducationTimeline({
       {entries.map((entry) => (
         <li key={`${entry.institute}-${entry.date}`}>
           <article className="border-my-rule border-b pb-4 last:border-b-0">
-            <h4 className="font-heading text-[clamp(24px,3.2vw,40px)] leading-[1.08] font-[560] tracking-[-0.035em] text-balance">
+            <h3 className="font-heading text-[clamp(24px,3.2vw,40px)] leading-[1.08] font-[560] tracking-[-0.035em] text-balance">
               {entry.title}
-            </h4>
+            </h3>
             <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
               <div className="flex items-center gap-2.5">
                 <img

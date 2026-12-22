@@ -166,7 +166,7 @@ function TimelineDot({ className }: { className?: string }) {
   return (
     <span
       aria-hidden="true"
-      className={`bg-my-surface border-my-accent-green absolute -start-5 h-2.5 w-2.5 border-2 ${className ?? ""}`}
+      className={`bg-my-surface border-my-accent-green absolute -inset-s-5 h-2.5 w-2.5 border-2 ${className ?? ""}`}
     />
   );
 }

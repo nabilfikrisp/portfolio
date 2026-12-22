@@ -86,19 +86,21 @@ function EditorialFooter({ currentYear }: { currentYear: number }) {
   return (
     <footer
       id="contact"
-      className="bg-my-feature text-my-feature-ink scroll-mt-20"
+      className="bg-my-footer text-my-footer-ink scroll-mt-20"
     >
       <div className="max-width-app pt-[clamp(18px,3.2vw,40px)] pb-[clamp(14px,2vw,26px)]">
         <div className="motion-safe:animate-spring-right flex flex-wrap items-end justify-between gap-3.5">
           <div>
-            <h2 className="font-heading mb-3 text-[clamp(28px,4vw,49px)] leading-[1.01] font-[650] tracking-[-0.032em]">
+            <h2 className="font-heading mb-3 text-[clamp(28px,4vw,49px)] leading-[1.01] font-[650] tracking-[-0.032em] text-inherit">
               Contact
             </h2>
-            <p className="mb-[5px] text-[0.875rem]">Full Stack Engineer</p>
+            <p className="mb-[5px] text-[0.875rem] text-inherit">
+              Full Stack Engineer
+            </p>
             <address className="not-italic">
               <Link
                 href={`mailto:${EMAIL}`}
-                className="focus-visible:outline-my-focus font-heading text-[clamp(22px,4.45vw,53px)] leading-[1.05] font-[620] tracking-[-0.028em] [overflow-wrap:anywhere] underline-offset-[0.13em] focus-visible:outline-3 focus-visible:outline-offset-3"
+                className="focus-visible:outline-current font-heading text-[clamp(22px,4.45vw,53px)] leading-[1.05] font-[620] tracking-[-0.028em] text-current wrap-anywhere underline-offset-[0.13em] focus-visible:outline-3 focus-visible:outline-offset-3"
               >
                 {EMAIL}
               </Link>
@@ -111,7 +113,7 @@ function EditorialFooter({ currentYear }: { currentYear: number }) {
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="focus-visible:outline-my-focus inline-flex min-h-11 items-center underline-offset-4 hover:underline focus-visible:outline-3 focus-visible:outline-offset-3"
+                  className="focus-visible:outline-current inline-flex min-h-11 items-center text-current underline-offset-4 hover:underline focus-visible:outline-3 focus-visible:outline-offset-3"
                 >
                   {link.label}
                 </Link>
@@ -120,14 +122,14 @@ function EditorialFooter({ currentYear }: { currentYear: number }) {
           </ul>
         </div>
 
-        <div className="border-my-ink motion-safe:animate-spring-left mt-[clamp(14px,2.8vw,28px)] flex flex-wrap justify-between gap-2 border-t pt-2.5 text-[0.75rem]">
-          <p>
+        <div className="border-current motion-safe:animate-spring-left mt-[clamp(14px,2.8vw,28px)] flex flex-wrap justify-between gap-2 border-t pt-2.5 text-[0.75rem]">
+          <p className="text-inherit">
             © <time dateTime={currentYear.toString()}>{currentYear}</time>{" "}
             nabilfikrisp. All rights reserved.
           </p>
           <Link
             href="#page-top"
-            className="focus-visible:outline-my-focus inline-flex min-h-11 items-center underline-offset-4 hover:underline focus-visible:outline-3 focus-visible:outline-offset-3 sm:min-h-0"
+            className="focus-visible:outline-current inline-flex min-h-11 items-center text-current underline-offset-4 hover:underline focus-visible:outline-3 focus-visible:outline-offset-3 sm:min-h-0"
           >
             Back to top
           </Link>

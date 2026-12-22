@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
-import { EDUCATIONS, WORKS } from "./data";
-import { EducationTimeline, ExperienceTimeline } from "./experience-timeline";
+import { WORKS } from "./data";
+import { ExperienceTimeline } from "./experience-timeline";
 
 interface ExperienceSectionProps {
   className?: string;
@@ -9,10 +9,7 @@ interface ExperienceSectionProps {
 const SECTION_TITLE =
   "text-my-ink font-heading text-[clamp(25px,3.25vw,42px)] leading-[1.04] font-[570] tracking-[-0.035em]";
 
-/**
- * Work and Education stack under one heading and share one outer timeline
- * rail. `education-section` stays as a stable anchor for the Education list.
- */
+/** Work experience under one heading, with one timeline rail for its entries. */
 export function ExperienceSection({ className }: ExperienceSectionProps) {
   return (
     <section
@@ -39,23 +36,6 @@ export function ExperienceSection({ className }: ExperienceSectionProps) {
           </h3>
           <ExperienceTimeline
             entries={WORKS}
-            className="mt-4"
-          />
-        </section>
-
-        <section
-          id="education-section"
-          aria-labelledby="education-title"
-          className="scroll-mt-20"
-        >
-          <h3
-            id="education-title"
-            className={SECTION_TITLE}
-          >
-            Education
-          </h3>
-          <EducationTimeline
-            entries={EDUCATIONS}
             className="mt-4"
           />
         </section>

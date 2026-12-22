@@ -6,7 +6,7 @@ Last updated 2026-12-22
 
 `development` includes the approved technical SEO and architecture changes and all seven [project skills](workflow/skills.md). The Phase 4 quality checks are also in `development` at `3770065`.
 
-**Next step** — Review the revised homepage on `design/impeccable-discovery`. Work and Education stack vertically, Datacakra stays expanded, and other work entries reveal bullets in place. The [approved section mockup](design/homepage-sections-approved.html) guides the updated header, Skills, Projects, and footer. Project selection animates in place. The build and focused homepage checks passed locally. Merge approval and the first hosted [development CI run](../.github/workflows/quality.yml) are pending.
+**Next step** — Review the revised homepage on `design/impeccable-discovery`. Education follows Experience as its own section. Datacakra stays expanded, and other work entries reveal bullets in place. The [approved section mockup](design/homepage-sections-approved.html) guides the header, Skills, Projects, and footer. A selected project moves from the list into the featured panel. Merge approval and the first hosted [development CI run](../.github/workflows/quality.yml) are pending.
 
 ## Phases
 

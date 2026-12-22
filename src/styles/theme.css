@@ -69,6 +69,8 @@
   --color-my-rule: var(--my-rule);
   --color-my-feature: var(--my-feature);
   --color-my-feature-ink: var(--my-feature-ink);
+  --color-my-footer: var(--my-footer-surface);
+  --color-my-footer-ink: var(--my-footer-ink);
   --color-my-work: var(--my-work);
   --color-my-work-ink: var(--my-work-ink);
   --color-my-work-rule: var(--my-work-rule);

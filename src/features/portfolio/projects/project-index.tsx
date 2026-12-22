@@ -1,12 +1,6 @@
 "use client";
 
-import {
-  startTransition,
-  useLayoutEffect,
-  useRef,
-  useState,
-  ViewTransition,
-} from "react";
+import { startTransition, useLayoutEffect, useRef, useState } from "react";
 import { DEFAULT_FEATURED_PROJECT_ID, PROJECTS } from "./data";
 import { FeaturedProject, ProjectRow } from "./project-items";
 import type { Project } from "./types";
@@ -35,9 +29,9 @@ interface ProjectIndexProps {
  * panel and every other project is a compact row whose Feature button swaps
  * it into the panel without changing the URL.
  *
- * Each project title keeps one stable view-transition name whether it is in
- * the panel or a row, so promoting a project moves the two affected titles
- * between the panel and the list instead of fading the whole page.
+ * Each project keeps stable view-transition names for its surface and title
+ * whether it is in the panel or a row, so promoting a project moves its
+ * visible surface between the panel and the list instead of fading the page.
  */
 export function ProjectIndex({
   projects = PROJECTS,
@@ -92,16 +86,10 @@ export function ProjectIndex({
         ref={panelRef}
         aria-label="Featured project"
       >
-        <ViewTransition
-          name="project-panel"
-          update="project-panel-morph"
-          default="none"
-        >
-          <FeaturedProject
-            project={featured}
-            headingRef={panelHeadingRef}
-          />
-        </ViewTransition>
+        <FeaturedProject
+          project={featured}
+          headingRef={panelHeadingRef}
+        />
       </section>
 
       <div className="project-index">

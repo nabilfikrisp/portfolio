@@ -4,9 +4,39 @@ import { ProjectDetails } from "./project-details";
 import { ProjectLinks } from "./project-links";
 import { formatProjectStack } from "./format-stack";
 
-/** Shared view-transition name for one project title, in the panel or a row. */
+/** Shared view-transition names for one project, in the panel or a row. */
 function projectTitleTransitionName(projectId: string): string {
   return `project-title-${projectId}`;
+}
+
+function projectSurfaceTransitionName(projectId: string): string {
+  return `project-surface-${projectId}`;
+}
+
+/**
+ * One visible surface per project. Keying the transition by project id makes
+ * React treat the old and new project surfaces as separate participants, so a
+ * promoted row and the panel can pair under the same name and morph.
+ */
+function ProjectSurface({
+  projectId,
+  className,
+}: {
+  projectId: string;
+  className: string;
+}) {
+  return (
+    <ViewTransition
+      key={projectId}
+      name={projectSurfaceTransitionName(projectId)}
+      share="project-surface-morph"
+      enter="none"
+      exit="none"
+      default="none"
+    >
+      <div aria-hidden="true" className={className} />
+    </ViewTransition>
+  );
 }
 
 interface FeaturedProjectProps {
@@ -16,9 +46,9 @@ interface FeaturedProjectProps {
 }
 
 /**
- * The selected project panel. The panel stays mounted while projects change,
- * so it cross-fades its photo and copy in place and only the titles travel
- * between the panel and the list.
+ * The selected project panel. Each project has its own keyed surface, so a
+ * swap morphs the selected row's surface up into this panel and the previous
+ * panel's surface back into the list.
  */
 export function FeaturedProject({ project, headingRef }: FeaturedProjectProps) {
   const stack = formatProjectStack(project.skills);
@@ -26,8 +56,13 @@ export function FeaturedProject({ project, headingRef }: FeaturedProjectProps) {
   return (
     <article
       aria-labelledby={`featured-project-${project.id}`}
-      className="project-feature bg-my-work text-my-work-ink grid grid-cols-1 overflow-hidden rounded-none rounded-ee-[clamp(16px,3vw,27px)] sm:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]"
+      className="project-feature text-my-work-ink relative isolate grid grid-cols-1 overflow-hidden rounded-none rounded-ee-[clamp(16px,3vw,27px)] sm:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]"
     >
+      <ProjectSurface
+        projectId={project.id}
+        className="project-surface bg-my-work absolute inset-0 -z-10"
+      />
+
       {project.imageUrl && (
         <img
           src={project.imageUrl}
@@ -35,12 +70,13 @@ export function FeaturedProject({ project, headingRef }: FeaturedProjectProps) {
           title={project.title}
           width={960}
           height={540}
-          className="project-photo aspect-[2.9/1] w-full object-cover object-top sm:h-full sm:min-h-[146px]"
+          className="project-photo aspect-[2.9/1] w-full object-cover object-top sm:h-full sm:min-h-36.5"
         />
       )}
 
       <div className="project-feature-copy p-3 sm:p-[clamp(12px,2vw,24px)]">
         <ViewTransition
+          key={project.id}
           name={projectTitleTransitionName(project.id)}
           share="project-title-morph"
           enter="none"
@@ -90,10 +126,16 @@ export function ProjectRow({ project, onSelect }: ProjectRowProps) {
     <article
       aria-labelledby={rowId}
       data-project-row={project.id}
-      className="project-row border-my-rule border-b py-2.5 pb-1.5 sm:py-3 sm:pb-2.5"
+      className="project-row border-my-rule relative isolate border-b py-2.5 pb-1.5 sm:py-3 sm:pb-2.5"
     >
+      <ProjectSurface
+        projectId={project.id}
+        className="project-surface bg-my-work/20 absolute inset-0 -z-10"
+      />
+
       <div className="flex items-baseline justify-between gap-4">
         <ViewTransition
+          key={project.id}
           name={projectTitleTransitionName(project.id)}
           share="project-title-morph"
           enter="none"

@@ -33,5 +33,6 @@ Use the [homepage content notes](../../docs/design/homepage-content.md) to combi
 
 The [approved section mockup](../../docs/design/homepage-sections-approved.html) updates the homepage navigation, Skills index, Projects list, and contact footer. It shows a shortened Experience sample to keep the review focused.
 
-- Keep Work followed by Education on one timeline rail. Datacakra stays fully expanded. Later roles keep their descriptions and metadata visible and disclose just the bullets.
-- The Projects section starts with toeps.id featured. Activating another project moves it into the featured panel on the same page, with a short shared-element transition. Keep project links, descriptions, screenshots, and stack details accessible. Apply the new selection immediately when motion is reduced or unsupported.
+- Keep a single rail for work experience and give Education its own section immediately afterward. Datacakra stays fully expanded. Later roles keep their descriptions and metadata visible and disclose just the bullets.
+- The Projects section starts with toeps.id featured. Activating another project moves its visible surface from the list into the featured panel with a short shared-element transition. Keep links, descriptions, screenshots, and stack details accessible on the same URL. Apply the new selection immediately when motion is reduced or unsupported.
+- Keep the homepage contact footer readable in both themes. Use a dark surface and light text and links in dark mode.

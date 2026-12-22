@@ -7,12 +7,23 @@
   @apply px-4;
 }
 
-/* Promoting a project keeps its title in place as one shared element: the
-   promoted title moves from its row into the panel, and the previous title
-   moves back into the list. Titles swap at full resolution (no scaled raster
-   ghosting) while the panel itself cross-fades its photo and copy. */
+/* Promoting a project keeps its visible surface and title as shared elements:
+   the selected row's surface grows into the panel while the previous panel's
+   surface returns to the list. The title stays crisp inside the moving
+   surface, and both run long enough to read as one deliberate movement. */
+::view-transition-group(.project-surface-morph) {
+  animation-duration: 280ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+::view-transition-old(.project-surface-morph),
+::view-transition-new(.project-surface-morph) {
+  animation-duration: 280ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
 ::view-transition-group(.project-title-morph) {
-  animation-duration: 300ms;
+  animation-duration: 280ms;
   animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
 }
 
@@ -26,13 +37,6 @@
   object-position: left top;
 }
 
-::view-transition-group(.project-panel-morph),
-::view-transition-old(.project-panel-morph),
-::view-transition-new(.project-panel-morph) {
-  animation-duration: 240ms;
-  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
-}
-
 /* Every changing region is a named participant, so the page-wide snapshot has
    nothing left to cross-fade. Keep it still on the homepage shell in case a
    later element joins the same update. */
@@ -42,11 +46,12 @@ html:has([data-shell="editorial"])::view-transition-new(root) {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(.project-surface-morph),
+  ::view-transition-old(.project-surface-morph),
+  ::view-transition-new(.project-surface-morph),
   ::view-transition-group(.project-title-morph),
-  ::view-transition-new(.project-title-morph),
-  ::view-transition-group(.project-panel-morph),
-  ::view-transition-old(.project-panel-morph),
-  ::view-transition-new(.project-panel-morph) {
+  ::view-transition-old(.project-title-morph),
+  ::view-transition-new(.project-title-morph) {
     animation: none;
   }
 }
