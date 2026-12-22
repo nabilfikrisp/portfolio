@@ -1,6 +1,11 @@
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 
+export const metadata = {
+  alternates: { canonical: null },
+  robots: { index: false, follow: true },
+};
+
 export default function NotFound() {
   return (
     <main className="flex min-h-screen items-center justify-center px-4">

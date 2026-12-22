@@ -45,7 +45,13 @@ export const metadata: Metadata = {
     type: "website",
     url: HOSTING_URL,
     siteName: "nabilfikrisp",
-    images: `${HOSTING_URL}${PROFILE_PICTURE_URL}`,
+    locale: "en_US",
+    images: [
+      {
+        url: `${HOSTING_URL}${PROFILE_PICTURE_URL}`,
+        alt: "nabilfikrisp profile picture",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
@@ -56,7 +62,7 @@ export const metadata: Metadata = {
     site: "@nabilfikrisp",
   },
   alternates: {
-    canonical: HOSTING_URL,
+    canonical: "/",
   },
   robots: {
     index: true,

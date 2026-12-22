@@ -16,7 +16,7 @@ export default function Layout({
     "@context": "https://schema.org",
     "@type": "Person",
     name: "nabilfikrisp",
-    mainEntitiesOfPage: HOSTING_URL,
+    mainEntityOfPage: HOSTING_URL,
     alternateName: [
       "Nabil Fikri",
       "micanskuy",

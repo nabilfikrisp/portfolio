@@ -1,8 +1,9 @@
+import type { Post } from "@/lib/types";
 import fs from "fs";
 import matter from "gray-matter";
-import yaml from "js-yaml";
+import { dump, load } from "js-yaml";
 import { join } from "path";
-import { Post, PostInterface, PostNotFoundError } from "./interface";
+import type { PostInterface } from "./interface";
 
 const postsDirectory = join(process.cwd(), "_posts");
 
@@ -11,36 +12,37 @@ export class PostService implements PostInterface {
     return matter(content, {
       engines: {
         yaml: {
-          parse: (str: string) => yaml.load(str) as Record<string, unknown>,
-          stringify: (obj) => yaml.dump(obj),
+          parse: (str: string) => load(str) as Record<string, unknown>,
+          stringify: (obj) => dump(obj),
         },
       },
     });
   }
 
   getPostSlugs(): string[] {
-    return fs.readdirSync(postsDirectory);
+    return fs
+      .readdirSync(postsDirectory, { withFileTypes: true })
+      .filter((entry) => entry.isFile() && entry.name.endsWith(".md"))
+      .map((entry) => entry.name.slice(0, -3));
   }
 
   getAllPosts(): Post[] {
     const slugs = this.getPostSlugs();
     return slugs
-      .map((slug) => this.getPostBySlug(slug))
+      .map((slug) => this.readPost(slug))
       .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
   }
 
-  getPostBySlug(slug: string): Post {
-    const realSlug = slug.replace(/\.md$/, "");
-    const fullPath = join(postsDirectory, `${realSlug}.md`);
+  getPostBySlug(slug: string): Post | null {
+    return this.getPostSlugs().includes(slug) ? this.readPost(slug) : null;
+  }
 
-    let fileContents: string;
-    try {
-      fileContents = fs.readFileSync(fullPath, "utf8");
-    } catch {
-      throw new PostNotFoundError(slug);
-    }
-
+  private readPost(slug: string): Post {
+    const fileContents = fs.readFileSync(
+      join(postsDirectory, `${slug}.md`),
+      "utf8",
+    );
     const { data, content } = this.parseFrontmatter(fileContents);
-    return { ...(data as Post), slug: realSlug, content };
+    return { ...(data as Post), slug, content };
   }
 }
