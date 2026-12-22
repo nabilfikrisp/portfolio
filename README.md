@@ -49,9 +49,12 @@ See the [portfolio handbook](docs/README.md) for engineering conventions, verifi
 ```
 _posts/       Blog posts (markdown + YAML frontmatter)
 src/
-  app/        Next.js App Router pages
-  components/ Shared components
-  lib/        Utilities, data, types, blog service
+  app/        Routes and shared site layout
+  features/   Portfolio sections and blog rendering, data, and contracts
+  components/ Shared layout, theme, SEO, and UI components
+  config/     Site metadata and links
+  lib/        Shared utilities
+  styles/     Theme, global styles, and Markdown typography
 public/       Static assets
 ```
 

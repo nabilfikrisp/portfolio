@@ -13,7 +13,7 @@ A maintainer should be able to find a feature, read its public contract, and und
 For example, this illustrates the existing blog service contract. The method names describe the operations. The comments capture what a caller would otherwise have to discover in the filesystem code.
 
 ```ts
-interface PostInterface {
+interface PostReader {
   /** Published Markdown filenames without the .md extension. */
   getPostSlugs(): string[];
 
@@ -25,4 +25,4 @@ interface PostInterface {
 }
 ```
 
-Keep the actual contract in TypeScript. Update this example if the contract changes.
+See the [PostReader contract](../../src/features/blog/server/post-reader.ts) for the source of truth.

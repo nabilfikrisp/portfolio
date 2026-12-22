@@ -1,0 +1,32 @@
+/* Element-level defaults applied inside Tailwind's base layer. */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+
+  button:not([disabled]),
+  [role="button"]:not([disabled]) {
+    cursor: pointer;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading text-my-headline;
+  }
+
+  p {
+    @apply text-my-paragraph;
+  }
+
+  code,
+  pre {
+    @apply font-mono;
+  }
+}

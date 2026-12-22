@@ -1,0 +1,155 @@
+/* Tailwind theme bindings. `@theme inline` maps the variables from tokens.css
+   to Tailwind color, font, radius, shadow and animation utilities.
+   Keyframes stay inside this block so `animate-spring-*` utilities resolve. */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --font-heading: var(--font-outfit), sans-serif;
+  --font-sans: var(--font-jakarta-sans), sans-serif;
+  --font-mono: var(--font-jetbrains-mono), monospace;
+  --font-serif: var(--font-serif), serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --shadow-2xs: var(--shadow-2xs);
+  --shadow-xs: var(--shadow-xs);
+  --shadow-sm: var(--shadow-sm);
+  --shadow: var(--shadow);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-xl: var(--shadow-xl);
+  --shadow-2xl: var(--shadow-2xl);
+
+  /* My Custom Theme */
+  --color-my-background: var(--my-background);
+  --color-my-headline: var(--my-headline);
+  --color-my-paragraph: var(--my-paragraph);
+  --color-my-paragraph-secondary: var(--my-paragraph-secondary);
+  --color-my-accent-green: var(--my-accent-green);
+  --color-my-accent-orange: var(--my-accent-orange);
+  --color-my-primary-foreground: var(--my-primary-foreground);
+
+  /* Spring-like horizontal slide animations */
+  --animate-spring-left: spring-left 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55)
+    forwards;
+  --animate-spring-right: spring-right 0.5s
+    cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+  --animate-spring-down: spring-down 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55)
+    forwards;
+  --animate-spring-up: spring-up 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55)
+    forwards;
+
+  @keyframes spring-left {
+    0% {
+      opacity: 0;
+      transform: translateX(2rem);
+    }
+    60% {
+      opacity: 1;
+      transform: translateX(-0.3rem);
+    }
+    80% {
+      transform: translateX(0.15rem);
+    }
+    90% {
+      transform: translateX(-0.05rem);
+    }
+    100% {
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes spring-right {
+    0% {
+      opacity: 0;
+      transform: translateX(-2rem);
+    }
+    60% {
+      opacity: 1;
+      transform: translateX(0.3rem);
+    }
+    80% {
+      transform: translateX(-0.15rem);
+    }
+    90% {
+      transform: translateX(0.05rem);
+    }
+    100% {
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes spring-down {
+    0% {
+      opacity: 0;
+      transform: translateY(-2rem);
+    }
+    60% {
+      opacity: 1;
+      transform: translateY(0.3rem);
+    }
+    80% {
+      transform: translateY(-0.15rem);
+    }
+    90% {
+      transform: translateY(0.05rem);
+    }
+    100% {
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes spring-up {
+    0% {
+      opacity: 0;
+      transform: translateY(2rem);
+    }
+    60% {
+      opacity: 1;
+      transform: translateY(-0.3rem);
+    }
+    80% {
+      transform: translateY(0.15rem);
+    }
+    90% {
+      transform: translateY(-0.05rem);
+    }
+    100% {
+      transform: translateY(0);
+    }
+  }
+}

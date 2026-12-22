@@ -1,0 +1,8 @@
+/* Project utilities that are not part of Tailwind's default utility set. */
+@utility max-width-app {
+  @apply mx-auto max-w-5xl px-4;
+}
+
+@utility px-app {
+  @apply px-4;
+}

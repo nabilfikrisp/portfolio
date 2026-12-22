@@ -1,0 +1,95 @@
+@layer components {
+  .markdown {
+    @apply text-my-paragraph leading-relaxed;
+  }
+
+  .markdown h2 {
+    @apply mt-6 mb-4 text-xl leading-snug font-semibold md:mt-8 md:text-3xl;
+  }
+
+  .markdown h3 {
+    @apply mt-6 mb-4 text-lg leading-snug font-medium md:text-2xl;
+  }
+
+  .markdown p,
+  .markdown ul,
+  .markdown ol,
+  .markdown blockquote {
+    @apply my-4 text-sm tracking-normal md:text-lg;
+  }
+
+  /* Code blocks */
+  /* PROBLEM */
+  /* CODE or PRE is overflowing */
+  /* FIX */
+  /* 1.Using max-width-doesnt work */
+  .markdown pre {
+    @apply max-h-[450px] w-full overflow-auto rounded-lg p-4 font-mono text-sm md:max-h-[600px] md:text-base;
+  }
+
+  .markdown pre code span.line {
+    @apply leading-relaxed;
+  }
+
+  /* Inline Code */
+  .markdown span.shiki {
+    @apply rounded px-1.5 py-0.5 font-mono text-sm font-normal md:text-base;
+  }
+
+  /* Shiki Theme */
+  /* Dark mode */
+  html.dark .markdown pre.shiki {
+    background-color: var(--shiki-dark-bg) !important;
+    color: var(--shiki-dark) !important;
+  }
+
+  /* Inside Code Block */
+  html.dark .markdown pre.shiki span {
+    color: var(--shiki-dark) !important;
+  }
+
+  /* Inline */
+  html.dark .markdown span.shiki {
+    background-color: var(--shiki-dark-bg) !important;
+  }
+  html.dark .markdown span.shiki code span.line span {
+    color: var(--shiki-dark) !important;
+  }
+  /* End of Shiki Theme */
+
+  /* Links */
+  .markdown a {
+    @apply text-my-accent-green hover:underline;
+  }
+
+  /* Lists */
+  .markdown ul {
+    @apply list-outside list-disc pl-5;
+  }
+  .markdown ol {
+    @apply list-outside list-decimal pl-5;
+  }
+
+  /* Blockquotes */
+  .markdown blockquote {
+    @apply border-my-accent-green text-my-paragraph-secondary border-l-4 pl-4 italic;
+  }
+
+  /* Images */
+  .markdown img {
+    @apply my-4 max-w-full rounded-lg;
+  }
+
+  /* Tables */
+  .markdown table {
+    @apply my-6 w-full border-collapse;
+  }
+  .markdown th,
+  .markdown td {
+    @apply border border-gray-300 px-4 py-2 dark:border-gray-700;
+  }
+  .markdown th {
+    @apply bg-gray-200 font-semibold dark:bg-gray-800;
+  }
+  /* END OF MARKDOWN STYLING */
+}

@@ -6,5 +6,27 @@ export default defineConfig([
   ...nextVitals,
   ...nextTypescript,
   { rules: { "@next/next/no-img-element": "off" } },
+  {
+    files: ["src/{components,config,lib}/**/*.{ts,tsx}"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              group: [
+                "@/features/**",
+                "@/app/**",
+                "**/features/**",
+                "**/app/**",
+              ],
+              message:
+                "Shared code must be independent of features and routes. Pass feature data through props.",
+            },
+          ],
+        },
+      ],
+    },
+  },
   globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts"]),
 ]);
