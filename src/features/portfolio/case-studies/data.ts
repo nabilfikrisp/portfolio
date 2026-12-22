@@ -40,14 +40,13 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     id: "dicoding-mentoring",
     title: "Personalizing mentoring at Dicoding",
-    problem:
-      "Mentoring needed to fit each student's project, not a shared template.",
+    problem: "I felt the mentoring activities could be more engaging for students.",
     solution:
-      "I tailored feedback to each student's project and adapted my mentoring to their needs.",
+      "I personalized mentoring and tailored my feedback to what each student needed.",
     result: {
       figure: "4.8/5",
       detail:
-        "average student satisfaction across 23 students. I was named Best Mentor two consecutive months and supported three Best Capstone Project winners.",
+        "average student satisfaction. I mentored 23 students, was named Best Mentor for two consecutive months, and supported three students who earned Best Capstone Project awards.",
     },
   },
 ];
