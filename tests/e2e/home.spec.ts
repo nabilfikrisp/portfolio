@@ -107,11 +107,9 @@ test("shows the Datacakra roles and evidence without expanding anything", async 
   page,
 }) => {
   await page.goto("/");
-  const datacakra = page
-    .locator("#experience-section article")
-    .filter({
-      has: page.getByRole("heading", { level: 3, name: "Datacakra" }),
-    });
+  const datacakra = page.locator("#experience-section article").filter({
+    has: page.getByRole("heading", { level: 3, name: "Datacakra" }),
+  });
 
   await expect(datacakra.locator("details")).toHaveCount(0);
   await expect(datacakra.getByText("Contracted to Bank BTN")).toBeVisible();
@@ -171,9 +169,7 @@ test("keeps non-featured entry text visible and toggles bullets with the keyboar
   await expect(octoscript.getByText("Project Based")).toBeVisible();
   await expect(octoscript.getByText("Oct 2024 - Feb 2025")).toBeVisible();
   await expect(
-    octoscript.getByText(
-      /Led the end-to-end frontend development of Twostrap\.id/,
-    ),
+    octoscript.getByText(/Twostrap\.id has processed over 1,000 transactions/),
   ).toBeVisible();
   await expect(octoscript.getByText("Bandung, Indonesia")).toBeVisible();
   await expect(octoscript.getByText(/Stack:/)).toBeVisible();
@@ -200,7 +196,7 @@ test("keeps non-featured entry text visible and toggles bullets with the keyboar
     "Details for Frontend Developer at Octoscript: Read less",
   );
   for (const pattern of [
-    /over 1,300 users/,
+    /now serves over 1,300 users/,
     /hybrid rendering approach/,
     /HttpOnly cookie authentication/,
     /CSRF protection/,
@@ -213,13 +209,15 @@ test("keeps non-featured entry text visible and toggles bullets with the keyboar
     octoscript.getByRole("heading", { level: 3, name: "Frontend Developer" }),
   ).toBeVisible();
   await expect(
-    octoscript.getByText(/Led the end-to-end frontend development/),
+    octoscript.getByText(/Twostrap\.id has processed over 1,000 transactions/),
   ).toBeVisible();
 
   // Collapse again with Space; the bullets hide and the summary returns.
   await page.keyboard.press("Space");
   await expect(details).not.toHaveAttribute("open");
-  await expect(octoscript.getByText(/over 1,300 users/)).toBeHidden();
+  await expect(
+    octoscript.getByText(/now serves over 1,300 users/),
+  ).toBeHidden();
   await expect(summary).toHaveAccessibleName(
     "Details for Frontend Developer at Octoscript: Read more",
   );

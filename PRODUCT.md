@@ -21,7 +21,7 @@ A personal, fully static Next.js portfolio with a markdown-driven blog: posts ar
 ## Operating Context
 
 - Published at https://nabilfikrisp.pages.dev (site metadata in `src/config/site.ts`, links in `src/config/links.ts`).
-- Résumé PDF: `public/assets/Resume-M_Nabil_Fikri_S_P-Fullstack_Developer.pdf`.
+- Résumé PDF: `public/assets/Resume-M_Nabil_Fikri_S_P-Fullstack_Engineer.pdf`.
 - Contact email `mnabilfikrisp@gmail.com`; LinkedIn and GitHub profiles are linked from the hero.
 - Posts are published by committing a `.md` file and rebuilding.
 - Route changes, content rendering, metadata, and static output are governed by `docs/engineering/content-and-seo.md`.

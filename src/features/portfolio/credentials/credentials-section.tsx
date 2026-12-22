@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { ExternalLinkIcon } from "lucide-react";
 import Link from "next/link";
 import { CREDENTIALS } from "../experience/data";
 
@@ -25,11 +26,16 @@ export function CredentialsSection({ className }: CredentialsSectionProps) {
               href={credential.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-my-ink focus-visible:outline-my-focus inline"
+              className="text-my-ink focus-visible:outline-my-focus inline-flex min-w-0 items-center gap-1"
             >
               <span className="font-[730] underline-offset-4 hover:underline">
                 {credential.title}
               </span>
+              <ExternalLinkIcon
+                aria-hidden="true"
+                size={14}
+                className="shrink-0"
+              />
             </Link>
             <p className="text-my-subtle mt-0.5 text-[0.875rem]">
               {credential.issuer} · {credential.date}

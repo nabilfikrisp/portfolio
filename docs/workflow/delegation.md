@@ -3,10 +3,16 @@
 Include this guide in worker briefs. Read it alongside the [portfolio rules](../../AGENTS.md) and the guides relevant to the task.
 
 - DeepSeek Flash on Pi has a 100k context window in this setup. Give each worker one focused outcome, the affected paths, the constraints, and the checks that matter.
-- Point to files and line ranges. Read targeted excerpts and cap command output. Keep full lockfiles, generated files, embedded base64 assets, and long logs out of the worker context. Use a rendered preview or a short design brief for mockups.
+- Point to files and line ranges. Read targeted excerpts and cap command output. Keep full lockfiles, generated files, embedded base64 assets, and long logs out of the worker context. Give workers a short written brief for mockups.
 - Keep the handoff short. Record what changed, the checks that ran, and any blocker. After compaction, resume from the working diff and those notes.
 - Check the behavior that changed. Reuse passing results for unaffected areas and avoid repeating full builds or unrelated suites during review.
 - Use [Conventional Commits](review-and-merge.md) and get approval before merging.
+
+## Image review
+
+- DeepSeek Flash on Pi cannot view images in this setup. Keep images, screenshots, and encoded image data out of every agent's context, including the orchestrator's, to save tokens.
+- Use text-based checks for verification, such as DOM and accessibility output, computed styles, layout bounds, and functional tests.
+- When the user needs a visual preview, capture or render it and show it directly to them. The user checks the appearance and gives visual approval.
 
 ## Pi project trust
 

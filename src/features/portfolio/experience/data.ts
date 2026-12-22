@@ -47,7 +47,7 @@ export const WORKS: WorkExperience[] = [
         title: "Frontend Engineer",
         date: "Oct 2025 - Oct 2026",
         description:
-          "Worked on Bank BTN mobile banking integrations through Datacakra, focusing on React WebViews, biometric SDK abstraction, and Express.js API adapters.",
+          "Delivered most of the BaaS platform's 100+ screens for partner-app integration at Bank BTN, with React WebViews, a biometric SDK abstraction, and Express.js API adapters.",
         descriptionList: [
           "Built most of the BaaS WebView's **100+ screens**.",
           "Developed React-based mobile banking WebViews for direct third-party app integration.",
@@ -76,7 +76,7 @@ export const WORKS: WorkExperience[] = [
       "Git",
     ],
     description:
-      "Led the end-to-end frontend development of Twostrap.id using Next.js, focusing on hybrid rendering, secure authentication, and seamless backend integration.",
+      "Twostrap.id has processed over 1,000 transactions and serves over 1,300 users. I led frontend development, using Next.js for search-friendly pages and a secure checkout.",
     descriptionList: [
       "Twostrap.id now serves **over 1,300 users**.",
       "Engineered Twostrap.id using Next.js with a hybrid rendering approach (SSR for SEO-critical pages and SPA for secure checkout flows).",
@@ -104,9 +104,9 @@ export const WORKS: WorkExperience[] = [
       "Git",
     ],
     description:
-      "Provided technical mentorship, code reviews, and architectural guidance for a cohort of React.js students, ensuring successful completion of their Developer learning paths.",
+      "Mentored 23 students and received an average satisfaction score of 4.8/5. I supported three students who earned Best Capstone Project awards.",
     descriptionList: [
-      "Mentored a class of **23** React.js students, achieving an average student satisfaction rate of **4.8/5**.",
+      "Mentored a class of **23** students, achieving an average student satisfaction rate of **4.8/5**.",
       "Awarded **'Best Mentor'** for **2** consecutive months, ranking in the **top two out of 20 mentors**.",
       "Supported **3** students in achieving **'Best Capstone Project'** awards through consistent technical feedback and guidance.",
     ],
@@ -129,9 +129,10 @@ export const WORKS: WorkExperience[] = [
       "REST API",
       "Playwright",
     ],
-    description: "Built app.toeps.id using Next.js, NestJS, and PostgreSQL",
+    description:
+      "I built app.toeps.id end to end and integrated Duitku. The product reached 22,000+ users, and the integration automated 87% of over 20,000 transactions.",
     descriptionList: [
-      "Scaled to **22,000+ users**, averaging **1,500+** new sign-ups per month.",
+      "The platform reached **22,000+ users**, averaging **1,500+** new sign-ups per month.",
       "Integrated in-app payments through Duitku, which automated **87%** of over **20,000** transactions.",
       "Automated certificate generation, saving **2+ hours** of manual work daily, enabling instant PDF access.",
       "Built a Safari-specific listening flow, bypassing audio autoplay restrictions for seamless tests across all users.",
@@ -145,7 +146,7 @@ export const WORKS: WorkExperience[] = [
     employmentType: "Intern",
     date: "Aug 2023 - Nov 2023",
     description:
-      "Contributed to the development of the wool.id project using Next.js",
+      "Delivered Next.js work for wool.id on schedule and helped backend and QA resolve data issues.",
     descriptionList: [
       "Delivered tasks on time consistently.",
       "Participated in agile meetings such as sprint planning, standups, and retrospectives, following team workflows.",
@@ -160,7 +161,7 @@ export const WORKS: WorkExperience[] = [
     employmentType: "Contract",
     date: "Jul 2023 - Sep 2023",
     description:
-      "Worked on Prabu 2023, an annual new student admission event at Padjadjaran University, using Laravel.",
+      "Moved mini-exam processing to the browser for Prabu 2023, reducing server load, and helped stress-test the Laravel app for thousands of concurrent users.",
     descriptionList: [
       "Built the client-side mini exam feature, reducing server load by offloading processing to the client-side.",
       "Collaborated with UNPAD devops to stress test the app, ensuring it could handle thousands concurrent users during peak times.",
@@ -173,7 +174,8 @@ export const WORKS: WorkExperience[] = [
     company: "LKP Neo Spectra English",
     employmentType: "Project Based",
     date: "Feb 2023 - May 2023",
-    description: "Built v1 of toeps.id using Laravel and Firebase",
+    description:
+      "I built the first version of toeps.id with Laravel and Firebase. That version reached 20,000+ users.",
     descriptionList: [
       "Handled the frontend and backend of the app independently.",
       "Served **20,000+ users**. (Separately from the current version)",
@@ -186,7 +188,8 @@ export const WORKS: WorkExperience[] = [
     company: "BEM Kema FEB Unpad",
     employmentType: "Project Based",
     date: "Jun 2022 - Sep 2022",
-    description: "Developed a voting app for their award event.",
+    description:
+      "Delivered a voting app for BEM Kema FEB Unpad's award event, used by around 200 users.",
     descriptionList: ["Used by around 200 total users."],
   },
 ];

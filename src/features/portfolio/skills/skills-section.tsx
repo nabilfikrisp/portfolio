@@ -15,7 +15,7 @@ export function SkillsSection({ className }: SkillsSectionProps) {
       id="skills-section"
       aria-labelledby="skills-title"
       className={cn(
-        "border-my-ink w-full scroll-mt-20 border-t pt-[11px]",
+        "border-my-ink w-full scroll-mt-20 border-t pt-2.75",
         className,
       )}
     >
@@ -30,11 +30,11 @@ export function SkillsSection({ className }: SkillsSectionProps) {
         {SKILL_GROUPS.map((group) => (
           <div
             key={group.category}
-            className="skills-line border-my-rule grid grid-cols-1 gap-x-3 border-t py-[7px] text-[0.875rem] sm:grid-cols-[minmax(130px,0.29fr)_minmax(0,1fr)] sm:py-[9px] sm:text-base"
+            className="skills-line border-my-rule grid grid-cols-1 gap-x-3 border-t py-1.75 text-[0.875rem] sm:grid-cols-[minmax(130px,0.29fr)_minmax(0,1fr)] sm:py-2.25 sm:text-base"
           >
             <dt className="text-my-ink font-[780]">{group.label}</dt>
             <dd className="text-my-ink m-0">
-              <ul className="list-none p-0 leading-normal sm:leading-[1.5]">
+              <ul className="list-none p-0 leading-normal sm:leading-normal">
                 {group.skillSlugs.map((slug) => (
                   <li
                     key={slug}

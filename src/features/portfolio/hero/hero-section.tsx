@@ -20,9 +20,8 @@ export function HeroSection({ className }: HeroSectionProps) {
         Full Stack Engineer
       </h1>
       <p className="text-my-subtle mt-3 max-w-[59ch] text-[clamp(15px,1.5vw,20px)] leading-[1.45] text-pretty sm:mt-5">
-        My work starts before the code. I discuss product, UX and engineering
-        trade-offs with the business team, build it, and make sure it works for
-        the people using it.
+        I work across business, design, and engineering to understand what needs
+        to be built, why it matters, and how to make it work.
       </p>
 
       <div className="border-my-rule mt-4 flex flex-wrap items-center justify-between gap-x-5 gap-y-3 border-t pt-3 sm:mt-7 sm:pt-5">
@@ -36,7 +35,7 @@ export function HeroSection({ className }: HeroSectionProps) {
             className="aspect-square w-[clamp(48px,5vw,68px)] rounded-none rounded-ee-[clamp(12px,1.6vw,19px)] object-cover"
           />
           <div>
-            <p className="text-my-ink font-heading text-[clamp(18px,2.15vw,25px)] leading-[1.1] font-[680] tracking-[-0.025em]">
+            <p className="text-my-ink font-heading text-[clamp(18px,2.15vw,25px)] leading-[1.1] font-[680] tracking-tight">
               nabilfikrisp
             </p>
             <p className="text-my-subtle mt-1 text-[0.765rem] leading-[1.4]">
@@ -45,7 +44,7 @@ export function HeroSection({ className }: HeroSectionProps) {
           </div>
         </div>
 
-        <ul className="flex items-center gap-[7px]">
+        <ul className="flex items-center gap-1.75">
           <li>
             <Link
               href={RESUME_LINK}

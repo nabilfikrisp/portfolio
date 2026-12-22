@@ -57,11 +57,11 @@ export function CompactNav({ links }: { links: ReadonlyArray<NavLink> }) {
       className="compact-nav group relative min-[620px]:hidden"
     >
       <summary
-        className="focus-visible:outline-my-focus text-my-ink flex min-h-11 cursor-pointer list-none items-center rounded-none rounded-ee-[11px] px-[9px] text-[0.875rem] font-bold group-open:bg-my-accent-green group-open:text-my-action-foreground focus-visible:outline-3 focus-visible:outline-offset-3 [&::-webkit-details-marker]:hidden"
+        className="focus-visible:outline-my-focus text-my-ink flex min-h-11 cursor-pointer list-none items-center rounded-none rounded-ee-[11px] px-2.25 text-[0.875rem] font-bold group-open:bg-my-accent-green group-open:text-my-action-foreground focus-visible:outline-3 focus-visible:outline-offset-3 [&::-webkit-details-marker]:hidden"
       >
         Menu
       </summary>
-      <div className="bg-my-surface border-my-rule absolute end-0 top-[calc(100%+5px)] z-20 min-w-[152px] rounded-none border px-2.5 py-[3px]">
+      <div className="bg-my-surface border-my-rule absolute inset-e-0 top-[calc(100%+5px)] z-20 min-w-38 rounded-none border px-2.5 py-0.75">
         {links.map((link) => (
           <Link
             key={link.href}

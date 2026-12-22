@@ -16,12 +16,12 @@ export const personSchema = {
     "Muhammad Nabil Fikri Sudjarpadi Putra",
     "Muhammad Nabil Fikri",
   ],
-  jobTitle: "Full Stack Developer",
+  jobTitle: "Full Stack Engineer",
   email: `mailto:${EMAIL}`,
   url: HOSTING_URL,
   sameAs: [EXTERNAL_LINKS.GITHUB.href, EXTERNAL_LINKS.LINKED_IN.href],
   description:
-    "nabilfikrisp is a Full Stack Developer specializing in TypeScript, React, and Next.js, building modern, scalable web applications while continuously expanding full-stack expertise.",
+    "Nabil Fikri is a Full Stack Engineer building banking APIs and WebViews. He built toeps.id, which reached 22,000+ users.",
   image: `${HOSTING_URL}${PROFILE_PICTURE_URL}`,
   knowsAbout: [
     "TypeScript",

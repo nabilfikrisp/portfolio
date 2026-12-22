@@ -57,9 +57,21 @@ export const SKILLS = [
     category: "backend",
   },
   {
+    slug: "gin",
+    name: "Gin",
+    iconUrl: "/assets/icons/skills/more.svg",
+    category: "backend",
+  },
+  {
     slug: "postgresql",
     name: "PostgreSQL",
     iconUrl: "/assets/icons/skills/postgresql.svg",
+    category: "database",
+  },
+  {
+    slug: "mysql",
+    name: "MySQL",
+    iconUrl: "/assets/icons/skills/more.svg",
     category: "database",
   },
   {
@@ -136,7 +148,7 @@ export const SKILLS = [
   },
   {
     slug: "go",
-    name: "Go (Gin)",
+    name: "Go",
     iconUrl: "/assets/icons/skills/more.svg",
     category: "language",
   },
@@ -194,12 +206,12 @@ export const SKILL_GROUPS: readonly SkillGroup[] = [
   {
     category: "backend",
     label: "Backend",
-    skillSlugs: ["expressjs", "nestjs", "rest-api", "graphql"],
+    skillSlugs: ["expressjs", "nestjs", "gin", "rest-api", "graphql"],
   },
   {
     category: "database",
     label: "Databases",
-    skillSlugs: ["postgresql", "prisma", "mongodb", "nosql"],
+    skillSlugs: ["postgresql", "mysql", "prisma", "mongodb", "nosql"],
   },
   {
     category: "testing",
@@ -209,6 +221,6 @@ export const SKILL_GROUPS: readonly SkillGroup[] = [
   {
     category: "tool",
     label: "Tools & delivery",
-    skillSlugs: ["git", "figma", "docker", "ci-cd"],
+    skillSlugs: ["docker", "git", "figma", "ci-cd"],
   },
 ];
