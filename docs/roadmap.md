@@ -1,31 +1,31 @@
 # Portfolio revamp
 
-**Current focus · Architecture and automated checks**
+**Current focus · Architecture review**
 
 Last updated 2026-12-22
 
-The baseline and dependency upgrade are complete. The initial SEO fixes are in `development`. The automatic sitemap, its regression tests, and the engineering handbook are ready for review on `refactor/architecture`. The source folders and design are still unchanged.
+The technical SEO work has been reviewed. The architecture refactor is ready for review on `refactor/architecture`. Both await explicit merge approval. The redesign has not started.
 
-**Next step** — Capture repeatable content checks before moving components. Start with the experience section, keeping its data, types, and UI together. Preserve the blog service interface and compare each refactor with the baseline.
+**Next step** — Review the feature boundaries and [PostReader interface](../src/features/blog/server/post-reader.ts). The next planned work is to make browser checks repeatable in the repository and automate verification in CI.
 
 ## Phases
 
-| Phase                              | Status      | Milestone                                                                                                                                                                              |
-| ---------------------------------- | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0 · Baseline                       | Complete    | Captured the original static export at `e2962ca` for comparison across six public pages and the 404.                                                                                   |
-| 1 · Dependency modernization       | Complete    | Merged `8944f1b` into local `development`. Clean install, lint, typecheck, build, and audit passed.                                                                                    |
-| 2 · Technical SEO                  | In review   | Canonicals, social metadata, structured data, and 404 indexing landed in `8944f1b`. Automatic sitemap generation and coverage checks await merge in `22cd97e`.                         |
-| 3 · Architecture and readable code | In progress | [Folder ownership](engineering/architecture.md) and [interface conventions](engineering/readable-code.md) documented. Feature moves, shared layout, and blog rendering cleanup remain. |
-| 4 · Automated quality checks       | In progress | [Sitemap tests](../tests/seo/sitemap.test.mjs) run during the candidate build. Content, browser, and CI checks remain.                                                                 |
-| 5 · Impeccable design discovery    | Planned     | Define the audience, critique the current experience, and agree on a visual direction before implementation.                                                                           |
-| 6 · Design implementation          | Planned     | Apply the approved direction to the portfolio and blog across screen sizes and themes while preserving content and URLs.                                                               |
-| 7 · Final verification             | Planned     | Check accessibility, performance, interactions, responsive layouts, content, SEO, and the Cloudflare Pages static export.                                                              |
+| Phase                              | Status      | Milestone                                                                                                                                        |
+| ---------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 0 · Baseline                       | Complete    | Captured the original static export at `e2962ca` for comparison across six public pages and the 404.                                             |
+| 1 · Dependency modernization       | Complete    | Merged `8944f1b` into local `development`. Clean install, lint, typecheck, build, and audit passed.                                              |
+| 2 · Technical SEO                  | Reviewed    | Initial fixes merged in `8944f1b`. Automatic sitemap generation and regression tests in `22cd97e` await merge.                                   |
+| 3 · Architecture and readable code | In review   | Shared layout, feature folders, server-side post reader, and organized styles implemented in `ff01fa4`.                                          |
+| 4 · Automated quality checks       | In progress | Sitemap tests and [export comparison](workflow/verification.md) implemented. Browser tests ran locally. A committed browser suite and CI remain. |
+| 5 · Impeccable design discovery    | Planned     | Define the audience, critique the current experience, and agree on a visual direction before implementation.                                     |
+| 6 · Design implementation          | Planned     | Apply the approved direction to the portfolio and blog across screen sizes and themes while preserving content and URLs.                         |
+| 7 · Final verification             | Planned     | Check accessibility, performance, interactions, responsive layouts, content, SEO, and the Cloudflare Pages static export.                        |
 
 ## Review the current work
 
-- **Base:** `development` at `8944f1b`. The handbook was added in `ff79d30` and organized in `10a7301`.
-- **Sitemap:** Run `git diff 10a7301 22cd97e` and `pnpm build`. The candidate discovered a temporary page and post automatically. All 12 desktop and mobile screenshot comparisons matched the baseline.
-- **Decision pending:** Explicit approval is required before merging into `development`. Nothing has been deployed.
+- **Architecture diff** — Run `git diff 8395141 ff01fa4` to review the export comparison and refactor. Use `git diff development...HEAD` for the entire branch, including the handbook and sitemap.
+- **Verification** — Clean install, lint, typecheck, build, sitemap tests, and audit passed. All eight HTML files matched the baseline. All 32 Chromium screenshot pairs matched across desktop and mobile, light and dark themes, both experience tabs, all blog pages, and the 404.
+- **Merge status** — Local `development` remains at `8944f1b`. Nothing has been deployed.
 
 ## Keeping this tracker current
 

@@ -8,3 +8,9 @@ Apply this organization when adding or moving code. Keep unrelated migrations ou
 - `src/config/` owns site-wide settings and links. `src/lib/` holds shared utilities. Keep feature-specific helpers with their callers. Prefer direct imports to broad re-export files.
 - `src/styles/` holds shared styles. Preserve cascade order, theme behavior, and existing values when splitting stylesheets.
 - Default to Server Components. Put client boundaries around the interactive parts. Keep filesystem access and build-time dependencies out of client code.
+
+## Where to start reading
+
+- [Homepage](../../src/app/%28site%29/page.tsx) composes five portfolio sections. The [experience section](../../src/features/portfolio/experience/experience-section.tsx) passes server-rendered timelines into the interactive tabs.
+- [PostReader](../../src/features/blog/server/post-reader.ts) describes the blog API. Its [Markdown implementation](../../src/features/blog/server/posts.ts) validates frontmatter before the article page renders it. The blog owns its metadata and structured data.
+- [Global styles](../../src/styles/globals.css) list the stylesheets in cascade order. Start with tokens for theme values and Markdown styles for article typography.
