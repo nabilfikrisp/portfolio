@@ -13,6 +13,8 @@
 - [Project skills](workflow/skills.md) lists the local skill entry points and runtime requirements.
 - [Verification](workflow/verification.md) lists checks by change type.
 - [Review and merge](workflow/review-and-merge.md) explains how to hand off work for approval.
+- [Delegation](workflow/delegation.md) covers brief scope, worker context, and handoffs.
+- [Orchestrator](workflow/orchestrator.md) covers coordination, verification, and review ownership.
 
 ## Notes
 

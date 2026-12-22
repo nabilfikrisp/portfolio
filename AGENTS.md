@@ -18,6 +18,8 @@
 | Change routes, content rendering, metadata, or static output | [Content and SEO](docs/engineering/content-and-seo.md) |
 | Run checks or compare builds                                 | [Verification](docs/workflow/verification.md)          |
 | Prepare a branch for review or merge                         | [Review and merge](docs/workflow/review-and-merge.md)  |
+| Brief or work as a delegated agent                           | [Delegation](docs/workflow/delegation.md)              |
+| Coordinate implementation and integrated review              | [Orchestrator](docs/workflow/orchestrator.md)          |
 
 <!-- BEGIN:nextjs-agent-rules -->
 
