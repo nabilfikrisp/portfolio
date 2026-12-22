@@ -1,5 +1,7 @@
 import { cn } from "@/lib/utils";
-import { CaseStudyIndex } from "./case-study-index";
+import { PortfolioFrameMotion } from "../portfolio-frame-motion";
+import { CaseStudyItem } from "./case-study-item";
+import { CASE_STUDIES } from "./data";
 
 interface CaseStudySectionProps {
   className?: string;
@@ -19,7 +21,15 @@ export function CaseStudySection({ className }: CaseStudySectionProps) {
         Case Studies
       </h2>
 
-      <CaseStudyIndex />
+      <PortfolioFrameMotion>
+        {CASE_STUDIES.map((caseStudy, index) => (
+          <CaseStudyItem
+            key={caseStudy.id}
+            caseStudy={caseStudy}
+            openByDefault={index === 0}
+          />
+        ))}
+      </PortfolioFrameMotion>
     </section>
   );
 }

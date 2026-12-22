@@ -1,33 +1,17 @@
-import { cn } from "@/lib/utils";
-import Link from "next/link";
 import { ExternalLinkIcon } from "lucide-react";
+import Link from "next/link";
 
 interface ProjectLinksProps {
   liveUrl?: string;
   sourceCodeUrl?: string;
-  /** Featured panel links sit on a tinted surface and inherit its ink. */
-  inverted?: boolean;
-  className?: string;
 }
 
-/**
- * Live and source links for one project. Both keep the published URLs, open
- * in a new tab, and stay reachable from the featured panel or a compact row.
- */
-export function ProjectLinks({
-  liveUrl,
-  sourceCodeUrl,
-  inverted = false,
-  className,
-}: ProjectLinksProps) {
-  const linkClass = cn(
-    "focus-visible:outline-my-focus inline-flex min-h-11 items-center text-[0.8rem] font-[740] underline-offset-4 hover:underline focus-visible:outline-3 focus-visible:outline-offset-3 sm:min-h-[34px]",
-    "text-my-ink",
-    inverted && "text-my-work-ink",
-  );
+export function ProjectLinks({ liveUrl, sourceCodeUrl }: ProjectLinksProps) {
+  const linkClass =
+    "focus-visible:outline-my-focus inline-flex min-h-11 items-center text-[0.8rem] font-[740] underline-offset-4 hover:underline focus-visible:outline-3 focus-visible:outline-offset-3 sm:min-h-8.5";
 
   return (
-    <div className={cn("flex flex-wrap gap-x-[15px]", className)}>
+    <div className="flex flex-wrap gap-x-3.75">
       {liveUrl && (
         <Link
           href={liveUrl}

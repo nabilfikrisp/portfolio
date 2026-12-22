@@ -2,7 +2,9 @@ import { EXTERNAL_LINKS } from "@/config/links";
 import { cn } from "@/lib/utils";
 import { ExternalLinkIcon } from "lucide-react";
 import Link from "next/link";
-import { ProjectIndex } from "./project-index";
+import { PortfolioFrameMotion } from "../portfolio-frame-motion";
+import { PROJECTS } from "./data";
+import { ProjectItem } from "./project-item";
 
 interface ProjectsSectionProps {
   className?: string;
@@ -25,7 +27,15 @@ export function ProjectsSection({ className }: ProjectsSectionProps) {
         Projects
       </h2>
 
-      <ProjectIndex />
+      <PortfolioFrameMotion>
+        {PROJECTS.map((project, index) => (
+          <ProjectItem
+            key={project.id}
+            project={project}
+            openByDefault={index === 0}
+          />
+        ))}
+      </PortfolioFrameMotion>
 
       <p className="text-my-ink mt-3 text-[0.875rem]">
         Check out my other projects on GitHub{" "}

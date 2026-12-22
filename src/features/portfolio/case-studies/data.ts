@@ -1,8 +1,5 @@
 import type { CaseStudy } from "./types";
 
-/** The case shown in the panel before the visitor picks another. */
-export const DEFAULT_CASE_STUDY_ID = "toeps-certificates";
-
 export const CASE_STUDIES: CaseStudy[] = [
   {
     id: "toeps-certificates",
@@ -40,7 +37,8 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     id: "dicoding-mentoring",
     title: "Personalizing mentoring at Dicoding",
-    problem: "I felt the mentoring activities could be more engaging for students.",
+    problem:
+      "I felt the mentoring activities could be more engaging for students.",
     solution:
       "I personalized mentoring and tailored my feedback to what each student needed.",
     result: {
