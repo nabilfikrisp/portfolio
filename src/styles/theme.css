@@ -62,6 +62,18 @@
   --color-my-accent-green: var(--my-accent-green);
   --color-my-accent-orange: var(--my-accent-orange);
   --color-my-primary-foreground: var(--my-primary-foreground);
+  --color-my-shell: var(--my-shell);
+  --color-my-surface: var(--my-surface);
+  --color-my-ink: var(--my-ink);
+  --color-my-subtle: var(--my-subtle);
+  --color-my-rule: var(--my-rule);
+  --color-my-feature: var(--my-feature);
+  --color-my-feature-ink: var(--my-feature-ink);
+  --color-my-work: var(--my-work);
+  --color-my-work-ink: var(--my-work-ink);
+  --color-my-work-rule: var(--my-work-rule);
+  --color-my-focus: var(--my-focus);
+  --color-my-action-foreground: var(--my-action-foreground);
 
   /* Spring-like horizontal slide animations */
   --animate-spring-left: spring-left 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55)
@@ -152,4 +164,11 @@
       transform: translateY(0);
     }
   }
+}
+
+/* The approved homepage owns its shell colours; every other route keeps the
+   baseline background and text colours from base.css. */
+.homepage-surface {
+  background-color: var(--my-surface);
+  color: var(--my-ink);
 }

@@ -1,16 +1,17 @@
-import { Footer } from "@/components/layout/footer";
-import { Navbar } from "@/components/layout/navbar";
+import { cn } from "@/lib/utils";
 
-export default function SiteLayout({
+export default function RootSiteLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <div className="bg-my-background flex min-h-screen flex-col subpixel-antialiased">
-      <Navbar />
-      <main className="flex flex-1 flex-col">{children}</main>
-      <Footer />
+    <div
+      className={cn(
+        "bg-my-background flex min-h-screen flex-col subpixel-antialiased",
+      )}
+    >
+      {children}
     </div>
   );
 }

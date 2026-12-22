@@ -7,8 +7,8 @@ test("serves the resume PDF linked from the homepage", async ({
   await page.goto("/");
   const resume = page.getByRole("link", { name: "Resume" });
   const href = await resume.getAttribute("href");
-  if (!href?.startsWith("/assets/")) {
-    throw new Error("The resume needs a local asset URL.");
+  if (href !== "/assets/Resume-M_Nabil_Fikri_S_P-Fullstack_Developer.pdf") {
+    throw new Error(`Unexpected resume link: ${href}`);
   }
 
   const response = await request.get(href, { maxRedirects: 0 });

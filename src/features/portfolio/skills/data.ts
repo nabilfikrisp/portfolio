@@ -109,6 +109,66 @@ export const SKILLS = [
     iconUrl: "/assets/icons/skills/figma.svg",
     category: "tool",
   },
+  {
+    slug: "zustand",
+    name: "Zustand",
+    iconUrl: "/assets/icons/skills/more.svg",
+    category: "frontend",
+  },
+  {
+    slug: "redux",
+    name: "Redux",
+    iconUrl: "/assets/icons/skills/redux.svg",
+    category: "frontend",
+  },
+  {
+    slug: "rest-api",
+    name: "REST API",
+    iconUrl: "/assets/icons/skills/more.svg",
+    category: "backend",
+  },
+  {
+    slug: "graphql",
+    name: "GraphQL",
+    iconUrl: "/assets/icons/skills/more.svg",
+    category: "backend",
+  },
+  {
+    slug: "go",
+    name: "Go (Gin)",
+    iconUrl: "/assets/icons/skills/more.svg",
+    category: "language",
+  },
+  {
+    slug: "php",
+    name: "PHP (Laravel)",
+    iconUrl: "/assets/icons/skills/more.svg",
+    category: "language",
+  },
+  {
+    slug: "python-ml",
+    name: "Python (Flask, PyTorch)",
+    iconUrl: "/assets/icons/skills/python.svg",
+    category: "language",
+  },
+  {
+    slug: "docker",
+    name: "Docker",
+    iconUrl: "/assets/icons/skills/more.svg",
+    category: "tool",
+  },
+  {
+    slug: "ci-cd",
+    name: "CI/CD",
+    iconUrl: "/assets/icons/skills/more.svg",
+    category: "tool",
+  },
+  {
+    slug: "nosql",
+    name: "NoSQL",
+    iconUrl: "/assets/icons/skills/more.svg",
+    category: "database",
+  },
 ] as const satisfies readonly Skill[];
 
 export type SkillId = (typeof SKILLS)[number]["slug"];

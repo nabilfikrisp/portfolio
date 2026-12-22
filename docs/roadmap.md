@@ -1,12 +1,12 @@
 # Portfolio revamp
 
-**Current focus · Impeccable design discovery**
+**Current focus · Homepage review**
 
 Last updated 2026-12-22
 
 `development` includes the approved technical SEO and architecture changes and all seven [project skills](workflow/skills.md). The Phase 4 quality checks are also in `development` at `3770065`.
 
-**Next step** — Phase 5, Impeccable design discovery, is in progress. `PRODUCT.md` records the confirmed product truth from the interview: recruiters and hiring engineers are the primary audience, work experience and the résumé come first, and comp-first was chosen for the visual work. Independent critique is in progress and the visual direction still needs approval; no `DESIGN.md` exists yet. The first hosted run of the [development CI workflow](../.github/workflows/quality.yml) is still pending.
+**Next step** — Review the implemented [homepage design](../.impeccable/surfaces/src-app-site-home-page-tsx.md) on `design/impeccable-discovery`. The homepage uses the corrected mid-October 2026 Datacakra dates and combines the portfolio and résumé from the [content notes](design/homepage-content.md). Local verification passed. Merge approval and the first hosted [development CI run](../.github/workflows/quality.yml) are pending.
 
 ## Phases
 
@@ -17,8 +17,8 @@ Last updated 2026-12-22
 | 2 · Technical SEO                  | Complete    | Initial fixes merged in `8944f1b`. Automatic sitemap generation and regression tests merged in `22cd97e`.                        |
 | 3 · Architecture and readable code | Complete    | Shared layout, feature folders, server-side post reader, and organized styles implemented in `ff01fa4`.                          |
 | 4 · Automated quality checks       | Complete    | Desktop and mobile Playwright checks, sitemap tests, and [development CI](../.github/workflows/quality.yml) merged in `3770065`. |
-| 5 · Impeccable design discovery    | In progress | Product truth is recorded in `PRODUCT.md`; independent critique is in progress and the visual direction remains to be approved.  |
-| 6 · Design implementation          | Planned     | Apply the approved direction to the portfolio and blog across screen sizes and themes while preserving content and URLs.         |
+| 5 · Impeccable design discovery    | Complete    | The homepage mockup and direction are approved.                                                                                  |
+| 6 · Design implementation          | In progress | The approved homepage and combined résumé content are implemented and verified locally. Review and merge approval are pending.   |
 | 7 · Final verification             | Planned     | Check accessibility, performance, interactions, responsive layouts, content, SEO, and the Cloudflare Pages static export.        |
 
 ## Phase 4 evidence

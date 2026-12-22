@@ -7,11 +7,18 @@ test("shows the portfolio and its sections", async ({ page }) => {
   await expect(
     main.getByRole("heading", {
       level: 1,
-      name: "nabilfikrisp | Full Stack Developer",
+      name: "Full Stack Engineer",
     }),
   ).toBeVisible();
 
-  for (const name of ["About Me", "Experience", "Skills", "Projects"]) {
+  for (const name of [
+    "Experience",
+    "Case Studies",
+    "About Me",
+    "Skills",
+    "Projects",
+    "Credentials",
+  ]) {
     await expect(
       main.getByRole("heading", { name, exact: true }),
     ).toBeVisible();
@@ -28,10 +35,18 @@ test("switches between Work and Education by pointer and keyboard", async ({
   const educationTab = page.getByRole("tab", { name: "Education" });
 
   await expect(workTab).toHaveAttribute("aria-selected", "true");
+  const workPanel = page.getByRole("tabpanel", { name: "Work" });
   await expect(
-    page
-      .getByRole("tabpanel", { name: "Work" })
-      .getByRole("heading", { name: "Frontend Engineer", exact: true }),
+    workPanel.getByRole("heading", { name: "Datacakra", exact: true }),
+  ).toBeVisible();
+  await expect(
+    workPanel.getByRole("heading", {
+      name: "Full Stack Engineer",
+      exact: true,
+    }),
+  ).toBeVisible();
+  await expect(
+    workPanel.getByRole("heading", { name: "Frontend Engineer", exact: true }),
   ).toBeVisible();
 
   await educationTab.click();

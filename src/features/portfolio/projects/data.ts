@@ -39,6 +39,9 @@ export const PROJECTS: Project[] = [
   {
     id: "yoga-gnn",
     title: "Yoga GNN",
+    subtitle: "2024",
+    titleNote:
+      "Thesis: Implementation of Graph Neural Network in Yoga Pose Classification System",
     description:
       "Graph Neural Network for Yoga Image Classification. This project is a part of my thesis in University",
     imageUrl: "/assets/projects/yoga-gnn.png",

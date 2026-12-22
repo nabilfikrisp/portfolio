@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 import { EDUCATIONS, WORKS } from "./data";
 import { ExperienceTabs } from "./experience-tabs";
-import { ExperienceTimeline } from "./experience-timeline";
+import { EducationTimeline, ExperienceTimeline } from "./experience-timeline";
 
 interface ExperienceSectionProps {
   className?: string;
@@ -11,22 +11,20 @@ export function ExperienceSection({ className }: ExperienceSectionProps) {
   return (
     <section
       id="experience-section"
-      className={cn("max-width-app w-full space-y-4", className)}
+      aria-labelledby="experience-title"
+      className={cn("w-full", className)}
     >
-      <h2 className="text-my-headline text-3xl font-semibold">Experience</h2>
       <ExperienceTabs
-        workList={
-          <ExperienceTimeline
-            entries={WORKS}
-            className="motion-safe:animate-spring-left"
-          />
+        heading={
+          <h2
+            id="experience-title"
+            className="text-my-ink font-heading text-[clamp(25px,3.25vw,42px)] leading-[1.04] font-[570] tracking-[-0.035em]"
+          >
+            Experience
+          </h2>
         }
-        educationList={
-          <ExperienceTimeline
-            entries={EDUCATIONS}
-            className="motion-safe:animate-spring-right"
-          />
-        }
+        workList={<ExperienceTimeline entries={WORKS} />}
+        educationList={<EducationTimeline entries={EDUCATIONS} />}
       />
     </section>
   );

@@ -58,6 +58,21 @@
   --my-accent-green: #078080;
   --my-accent-orange: #f45d48;
   --my-primary-foreground: #fffffe;
+
+  /* Homepage editorial surfaces (approved direction). */
+  --my-shell: #edf4f1;
+  --my-surface: #f8f5f2;
+  --my-ink: #14302e;
+  --my-subtle: #45615e;
+  --my-rule: #b9ceca;
+  --my-feature: #82bcae;
+  --my-feature-ink: #14302e;
+  --my-work: #a9d9d0;
+  --my-work-ink: #132f2d;
+  --my-work-rule: #608f86;
+  --my-focus: #124c48;
+  /* Ink for text on the homepage action green (#078080). */
+  --my-action-foreground: #fffffe;
 }
 
 .dark {
@@ -116,4 +131,19 @@
   --my-accent-green: #0bb3b3;
   --my-accent-orange: #f45d48;
   --my-primary-foreground: #fffffe;
+
+  /* Homepage editorial surfaces (approved direction). */
+  --my-shell: #141d1e;
+  --my-surface: #1c292a;
+  --my-ink: #eefbf8;
+  --my-subtle: #c5d9d5;
+  --my-rule: #54716e;
+  --my-feature: #a9d9d0;
+  --my-feature-ink: #132f2d;
+  --my-work: #143a3b;
+  --my-work-ink: #eefbf8;
+  --my-work-rule: #678f89;
+  --my-focus: #91efe6;
+  /* Dark action green (#0bb3b3) needs dark ink for legible contrast. */
+  --my-action-foreground: #132f2d;
 }

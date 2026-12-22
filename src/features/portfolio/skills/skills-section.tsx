@@ -9,20 +9,17 @@ export function SkillsSection({ className }: SkillsSectionProps) {
   return (
     <section
       id="skills-section"
-      className={cn("max-width-app w-full space-y-4", className)}
+      className={cn("border-my-ink w-full border-t-2 pt-3.5", className)}
     >
-      <h2 className="text-my-headline text-2xl font-semibold sm:text-3xl">
+      <h2 className="font-heading text-my-ink mb-4 text-[clamp(25px,3.25vw,42px)] leading-[1.04] font-[570] tracking-[-0.035em]">
         Skills
       </h2>
 
-      <div className="flex flex-wrap gap-4">
+      <ul className="flex flex-wrap gap-2">
         {SKILLS.map((skill) => (
-          <div
+          <li
             key={skill.slug}
-            className={cn(
-              "bg-my-background border-my-accent-green text-my-paragraph flex items-center gap-2 rounded-md border px-3 py-2",
-              "dark:bg-my-accent-green dark:border-transparent",
-            )}
+            className="border-my-rule text-my-ink flex items-center gap-2 rounded-none rounded-ee-lg border px-3 py-2"
           >
             <img
               src={skill.iconUrl}
@@ -32,12 +29,10 @@ export function SkillsSection({ className }: SkillsSectionProps) {
               width={20}
               height={20}
             />
-            <span className="text-my-paragraph text-sm font-medium">
-              {skill.name}
-            </span>
-          </div>
+            <span className="text-sm font-semibold">{skill.name}</span>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   );
 }

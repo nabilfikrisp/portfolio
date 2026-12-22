@@ -14,13 +14,16 @@ export function ProjectsSection({ className }: ProjectsSectionProps) {
   return (
     <section
       id="projects-section"
-      className={cn("max-width-app w-full space-y-4", className)}
+      className={cn(
+        "border-my-ink w-full space-y-4 border-t-2 pt-3.5",
+        className,
+      )}
     >
-      <h2 className="text-my-headline text-2xl font-semibold sm:text-3xl">
+      <h2 className="font-heading text-my-ink mb-4 text-[clamp(25px,3.25vw,42px)] leading-[1.04] font-[570] tracking-[-0.035em]">
         Projects
       </h2>
 
-      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-4 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {PROJECTS.map((project) => (
           <ProjectCard
             key={project.id}
@@ -29,16 +32,16 @@ export function ProjectsSection({ className }: ProjectsSectionProps) {
         ))}
       </div>
 
-      <div className="border-my-accent-green flex flex-col items-center justify-center space-y-2 rounded-lg border py-4">
+      <div className="border-my-rule flex flex-col items-center justify-center space-y-2 rounded-none rounded-ee-xl border py-4">
         <div className="space-y-2 text-center">
-          <h3 className="text-my-headline text-xl font-medium">
+          <h3 className="text-my-ink text-xl font-semibold">
             Check out my other projects on GitHub
           </h3>
         </div>
         <Button
           asChild
           variant="brand-green"
-          className="duration-500 motion-safe:hover:-rotate-2"
+          className="rounded-none rounded-ee-xl"
         >
           <Link
             href={EXTERNAL_LINKS.GITHUB.href}

@@ -14,102 +14,74 @@ export function HeroSection({ className }: HeroSectionProps) {
   return (
     <section
       id="header-section"
-      className={cn(
-        "max-width-app mx-auto flex w-full flex-col-reverse gap-3 rounded-lg sm:flex-row sm:gap-5",
-        className,
-      )}
+      className={cn("border-my-rule border-b pb-3", className)}
     >
-      <div className="flex w-full flex-1 flex-col gap-2">
-        <h1 className="text-my-headline text-center text-3xl leading-tight font-semibold tracking-tight text-balance sm:text-start sm:text-[44px]">
-          nabilfikrisp | Full Stack Developer
-        </h1>
+      <h1 className="text-my-ink font-heading text-[clamp(34px,8.2vw,99px)] leading-[0.96] font-[695] tracking-[-0.04em] text-balance">
+        Full Stack Engineer
+      </h1>
+      <p className="text-my-subtle mt-3 max-w-[59ch] text-[clamp(15px,1.5vw,20px)] leading-[1.45] text-pretty sm:mt-5">
+        My work starts before the code. I discuss product, UX and engineering
+        trade-offs with the business team, build it, and make sure it works for
+        the people using it.
+      </p>
 
-        <p className="font-heading text-center text-2xl text-balance sm:text-start">
-          Currently growing my{" "}
-          <strong className="text-my-accent-green font-semibold">
-            backend
-          </strong>
-          ,{" "}
-          <strong className="text-my-accent-green font-semibold">
-            database
-          </strong>
-          , and{" "}
-          <strong className="text-my-accent-green font-semibold">
-            system design
-          </strong>{" "}
-          skills.
-        </p>
-        <div className="flex items-center justify-center sm:justify-start">
-          <div className="bg-my-accent-green mr-2 rounded-sm p-1">
-            <img
-              className="h-4 w-6 rounded-sm"
-              src="/assets/icons/flag.webp"
-              alt="indonesian-flag"
-              title="Indonesian Flag"
-              width={16}
-              height={24}
-            />
+      <div className="border-my-rule mt-4 flex flex-wrap items-center justify-between gap-x-5 gap-y-3 border-t pt-3 sm:mt-7 sm:pt-5">
+        <div className="flex items-center gap-3">
+          <img
+            src={PROFILE_PICTURE_URL}
+            alt="profile-picture"
+            title="Profile Picture"
+            width={96}
+            height={96}
+            className="aspect-square w-[clamp(48px,5vw,68px)] rounded-none rounded-ee-[clamp(12px,1.6vw,19px)] object-cover"
+          />
+          <div>
+            <p className="text-my-ink font-heading text-[clamp(18px,2.15vw,25px)] leading-[1.1] font-[680] tracking-[-0.025em]">
+              nabilfikrisp
+            </p>
+            <p className="text-my-subtle mt-1 text-[0.765rem] leading-[1.4]">
+              South Jakarta, DKI Jakarta, Indonesia
+            </p>
           </div>
-          <p className="text-base font-medium sm:text-lg">
-            South Jakarta, DKI Jakarta, Indonesia
-          </p>
         </div>
 
-        <ul className="mt-2 flex justify-center gap-2 sm:justify-start">
-          <li className="bg-my-accent-green text-my-primary-foreground flex h-8 items-center rounded-sm text-lg font-medium transition-transform duration-500 motion-safe:hover:-rotate-2">
+        <ul className="flex items-center gap-[7px]">
+          <li>
             <Link
               href={RESUME_LINK}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex w-fit items-center gap-2 ps-2 pe-3"
+              className="bg-my-accent-green text-my-action-foreground focus-visible:outline-my-focus inline-flex min-h-12 items-center justify-center gap-2 rounded-none rounded-ee-xl px-4 font-[750] underline-offset-4 hover:underline focus-visible:outline-3 focus-visible:outline-offset-3"
             >
               <img
                 src="/assets/icons/resume.svg"
                 alt="resume-icon"
-                title="Resume"
-                className="text mr-1 object-cover"
-                width={24}
-                height={24}
+                width={19}
+                height={19}
               />
               Resume
             </Link>
           </li>
-
           {Object.values(EXTERNAL_LINKS).map((link) => (
-            <li
-              key={link.href}
-              className={cn(
-                "h-8 w-8 rounded-lg transition-transform duration-500 motion-safe:hover:-rotate-12",
-                "dark:bg-my-paragraph dark:p-1",
-              )}
-            >
+            <li key={link.href}>
               <Link
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
+                className="border-my-rule focus-visible:outline-my-focus inline-grid min-h-11 min-w-11 place-content-center rounded-none rounded-ee-xl border focus-visible:outline-3 focus-visible:outline-offset-3"
               >
                 <img
                   src={link.imgSrc}
                   alt={link.imgAlt}
                   title={link.imgAlt}
-                  width={32}
-                  height={32}
+                  width={18}
+                  height={18}
+                  className="brightness-0 dark:brightness-0 dark:invert"
                 />
               </Link>
             </li>
           ))}
         </ul>
-      </div>
-
-      <div className="border-my-accent-green flex h-fit w-fit items-center justify-center place-self-center overflow-hidden rounded-full border-2 p-1 sm:place-self-auto">
-        <img
-          className="h-40 w-40 rounded-full object-cover"
-          src={PROFILE_PICTURE_URL}
-          alt="profile-picture"
-          title="Profile Picture"
-          width={160}
-          height={160}
-        />
       </div>
     </section>
   );
