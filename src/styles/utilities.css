@@ -37,6 +37,30 @@
   object-position: left top;
 }
 
+/* Promoting a case study keeps its title as the one shared element: the
+   selected row's title grows into the panel while the previous panel's title
+   returns to the list. The Problem/Solution/Result panel updates directly. */
+::view-transition-group(.case-study-title-morph) {
+  animation-duration: 240ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+::view-transition-old(.case-study-title-morph),
+::view-transition-new(.case-study-title-morph) {
+  animation-duration: 240ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+::view-transition-old(.case-study-title-morph) {
+  display: none;
+}
+
+::view-transition-new(.case-study-title-morph) {
+  animation: none;
+  object-fit: none;
+  object-position: left top;
+}
+
 /* Every changing region is a named participant, so the page-wide snapshot has
    nothing left to cross-fade. Keep it still on the homepage shell in case a
    later element joins the same update. */
@@ -52,6 +76,14 @@ html:has([data-shell="editorial"])::view-transition-new(root) {
   ::view-transition-group(.project-title-morph),
   ::view-transition-old(.project-title-morph),
   ::view-transition-new(.project-title-morph) {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(.case-study-title-morph),
+  ::view-transition-old(.case-study-title-morph),
+  ::view-transition-new(.case-study-title-morph) {
     animation: none;
   }
 }
