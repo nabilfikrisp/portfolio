@@ -1,5 +1,7 @@
 # Portfolio handbook
 
+[Revamp roadmap](roadmap.md) tracks phases, review status, and next steps.
+
 ## Engineering
 
 - [Readable code](engineering/readable-code.md) covers interfaces, naming, and comments.

@@ -7,6 +7,8 @@
 
 Fully-static portfolio with a markdown-driven blog. Built with Next.js, TypeScript, and Tailwind CSS.
 
+[Revamp progress and next steps](docs/roadmap.md)
+
 ## Quick Start
 
 ```bash

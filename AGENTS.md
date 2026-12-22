@@ -11,6 +11,7 @@
 
 | Task                                                         | Guide                                                  |
 | ------------------------------------------------------------ | ------------------------------------------------------ |
+| Start a phase, prepare a review, or record a merge           | [Update the roadmap](docs/roadmap.md)                  |
 | Write or review code, interfaces, or types                   | [Readable code](docs/engineering/readable-code.md)     |
 | Add, move, or share code                                     | [Architecture](docs/engineering/architecture.md)       |
 | Change routes, content rendering, metadata, or static output | [Content and SEO](docs/engineering/content-and-seo.md) |
