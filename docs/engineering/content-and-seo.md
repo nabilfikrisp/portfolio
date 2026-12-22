@@ -11,6 +11,6 @@ Follow the [verification guide](../workflow/verification.md) to compare builds.
 
 ## Automatic sitemap generation
 
-Run `pnpm build` to export the site, generate `robots.txt`, `sitemap.xml`, and `sitemap-0.xml` in `out/`, and check them against the exported HTML. Run `pnpm test:sitemap` to repeat the check on an existing build.
+Run `pnpm build` to export the site and generate `robots.txt`, `sitemap.xml`, and `sitemap-0.xml` in `out/`. Run `pnpm test:sitemap` separately to check those files against the exported HTML. Development CI runs the check after each build.
 
 New public pages and Markdown posts are discovered automatically. For a deliberately non-indexable route, set its robots metadata and exclude it in `next-sitemap.config.js`. Keep generated files out of `public/` so stale copies cannot enter the export.

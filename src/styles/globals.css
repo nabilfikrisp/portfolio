@@ -8,7 +8,9 @@
 @import "./utilities.css";
 @import "./markdown.css";
 
-/* Ignore utility examples bundled with the agent skills. */
+/* Scan site code without agent examples, tests, or CI configuration. */
 @source not "../../.agents";
+@source not "../../tests";
+@source not "../../.github";
 
 @custom-variant dark (&:is(.dark *));

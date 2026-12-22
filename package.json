@@ -4,15 +4,16 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
-    "build": "next build --turbopack && next-sitemap && pnpm test:sitemap",
+    "build": "next build --turbopack && next-sitemap",
     "start": "serve out",
     "start:out": "serve out",
     "lint": "eslint",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "typecheck": "next typegen && tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit && tsc --project tests/e2e/tsconfig.json",
     "test:sitemap": "node --test tests/seo/sitemap.test.mjs",
-    "compare:exports": "node tests/content/compare-exports.mjs"
+    "compare:exports": "node tests/content/compare-exports.mjs",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@radix-ui/react-dropdown-menu": "^2.3.1",
@@ -31,6 +32,7 @@
     "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
+    "@playwright/test": "1.66.1",
     "@shikijs/langs": "^4.7.0",
     "@shikijs/rehype": "^4.7.0",
     "@shikijs/themes": "^4.7.0",

@@ -1,25 +1,34 @@
 # Portfolio revamp
 
-**Current focus · Automated quality checks**
+**Current focus · Review automated quality checks**
 
 Last updated 2026-12-22
 
-Local `development` includes the approved technical SEO and architecture changes, along with all seven [project skills](workflow/skills.md). The redesign has not started.
+`development` includes the approved technical SEO and architecture changes and all seven [project skills](workflow/skills.md). Phase 4 is ready for review on `test/automated-quality-checks`.
 
-**Next step** — Make browser checks repeatable in the repository and automate verification in CI.
+**Next step** — Review and approve the development checks. Impeccable design discovery follows their merge into `development`.
 
 ## Phases
 
-| Phase                              | Status      | Milestone                                                                                                                                        |
-| ---------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 0 · Baseline                       | Complete    | Captured the original static export at `e2962ca` for comparison across six public pages and the 404.                                             |
-| 1 · Dependency modernization       | Complete    | Merged `8944f1b` into local `development`. Clean install, lint, typecheck, build, and audit passed.                                              |
-| 2 · Technical SEO                  | Complete    | Initial fixes merged in `8944f1b`. Automatic sitemap generation and regression tests merged in `22cd97e`.                                        |
-| 3 · Architecture and readable code | Complete    | Shared layout, feature folders, server-side post reader, and organized styles implemented in `ff01fa4`.                                          |
-| 4 · Automated quality checks       | In progress | Sitemap tests and [export comparison](workflow/verification.md) implemented. Browser tests ran locally. A committed browser suite and CI remain. |
-| 5 · Impeccable design discovery    | Planned     | Define the audience, critique the current experience, and agree on a visual direction before implementation.                                     |
-| 6 · Design implementation          | Planned     | Apply the approved direction to the portfolio and blog across screen sizes and themes while preserving content and URLs.                         |
-| 7 · Final verification             | Planned     | Check accessibility, performance, interactions, responsive layouts, content, SEO, and the Cloudflare Pages static export.                        |
+| Phase                              | Status    | Milestone                                                                                                                         |
+| ---------------------------------- | --------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| 0 · Baseline                       | Complete  | Captured the original static export at `e2962ca` for comparison across six public pages and the 404.                              |
+| 1 · Dependency modernization       | Complete  | Merged `8944f1b` into local `development`. Clean install, lint, typecheck, build, and audit passed.                               |
+| 2 · Technical SEO                  | Complete  | Initial fixes merged in `8944f1b`. Automatic sitemap generation and regression tests merged in `22cd97e`.                         |
+| 3 · Architecture and readable code | Complete  | Shared layout, feature folders, server-side post reader, and organized styles implemented in `ff01fa4`.                           |
+| 4 · Automated quality checks       | In review | Desktop and mobile Playwright checks, sitemap tests, and [development CI](../.github/workflows/quality.yml) are ready for review. |
+| 5 · Impeccable design discovery    | Planned   | Define the audience, critique the current experience, and agree on a visual direction before implementation.                      |
+| 6 · Design implementation          | Planned   | Apply the approved direction to the portfolio and blog across screen sizes and themes while preserving content and URLs.          |
+| 7 · Final verification             | Planned   | Check accessibility, performance, interactions, responsive layouts, content, SEO, and the Cloudflare Pages static export.         |
+
+## Review phase 4
+
+Run `git diff development...HEAD` on `test/automated-quality-checks` and follow the [development verification commands](workflow/verification.md#run-development-quality-checks).
+
+- Clean install, lint, typecheck, build, all three sitemap tests, and all 16 Chromium checks passed locally on Node 24.
+- All eight exported HTML files matched the baseline for content and metadata. Stylesheets, assets, robots instructions, and sitemap files matched byte for byte.
+- GitHub Actions configuration passed workflow validation. The first hosted run is pending.
+- Tests run separately from the Cloudflare Pages build. CI triggers are limited to pushes to `development` and pull requests targeting it.
 
 ## Review merged work
 
