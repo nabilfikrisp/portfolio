@@ -4,7 +4,7 @@
 
 Last updated 2026-12-22
 
-The approved technical SEO and architecture changes are on local `development` at `0320fb1`. The [project skills](workflow/skills.md) are ready for review on `chore/project-skills`. The redesign has not started.
+Local `development` includes the approved technical SEO and architecture changes, along with all seven [project skills](workflow/skills.md). The redesign has not started.
 
 **Next step** — Make browser checks repeatable in the repository and automate verification in CI.
 
@@ -21,11 +21,11 @@ The approved technical SEO and architecture changes are on local `development` a
 | 6 · Design implementation          | Planned     | Apply the approved direction to the portfolio and blog across screen sizes and themes while preserving content and URLs.                         |
 | 7 · Final verification             | Planned     | Check accessibility, performance, interactions, responsive layouts, content, SEO, and the Cloudflare Pages static export.                        |
 
-## Review the current work
+## Review merged work
 
-- **Architecture diff** — Run `git diff 8395141 ff01fa4` to review the export comparison and refactor. Run `git diff development...HEAD` for the current skills change.
+- **Architecture diff** — Run `git diff 8395141 ff01fa4` to review the export comparison and refactor. Run `git diff 0320fb1 177740f` to review the skill snapshots and their build exclusions.
 - **Verification** — Clean install, lint, typecheck, build, sitemap tests, and audit passed. All eight HTML files matched the baseline. All 32 Chromium screenshot pairs matched across desktop and mobile, light and dark themes, both experience tabs, all blog pages, and the 404.
-- **Merge status** — Local `development` includes the approved refactor. The skills change awaits separate approval. Nothing has been deployed.
+- **Merge status** — The approved `refactor/architecture` and `chore/project-skills` branches are included in local `development`.
 
 ## Keeping this tracker current
 
