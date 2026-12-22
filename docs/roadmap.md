@@ -32,6 +32,7 @@ Follow the [development verification commands](workflow/verification.md#run-deve
 
 ## Review merged work
 
+- **Case Studies** — The four selectable case studies reached local `development` through `334eb90`. The static export and focused desktop and mobile interaction checks passed.
 - **Architecture diff** — Run `git diff 8395141 ff01fa4` to review the export comparison and refactor. Run `git diff 0320fb1 177740f` to review the skill snapshots and their build exclusions.
 - **Verification** — Clean install, lint, typecheck, build, sitemap tests, and audit passed. All eight HTML files matched the baseline. All 32 Chromium screenshot pairs matched across desktop and mobile, light and dark themes, both experience tabs, all blog pages, and the 404.
 - **Merge status** — The approved architecture, project skills, automated quality checks, and homepage redesign are in local `development` and `main`.
