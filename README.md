@@ -42,6 +42,8 @@ Every post starts as a plain markdown file in `_posts/` with YAML frontmatter â€
 
 ## Project Structure
 
+See the [portfolio handbook](docs/README.md) for engineering conventions, verification, and review.
+
 ```
 _posts/       Blog posts (markdown + YAML frontmatter)
 src/
