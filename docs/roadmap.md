@@ -1,12 +1,12 @@
 # Portfolio revamp
 
-**Current focus · Homepage merged into development**
+**Current focus · Homepage integrated into main locally**
 
 Last updated 2026-12-22
 
 `development` includes the approved technical SEO and architecture changes and all seven [project skills](workflow/skills.md). The Phase 4 quality checks are also in `development` at `3770065`.
 
-**Next step** — Final verification on `development`. The approved homepage was fast-forwarded through `67fa349`. The static build and 16 focused Projects browser checks passed in an isolated checkout. The first hosted [development CI run](../.github/workflows/quality.yml) is pending.
+**Next step** — Final verification of the local release candidate. The approved homepage reached `development` through `67fa349`, then `main` was fast-forwarded from `development`. The static build and 16 focused Projects browser checks passed in an isolated checkout. The first hosted [development CI run](../.github/workflows/quality.yml) is pending.
 
 ## Phases
 
@@ -34,7 +34,7 @@ Follow the [development verification commands](workflow/verification.md#run-deve
 
 - **Architecture diff** — Run `git diff 8395141 ff01fa4` to review the export comparison and refactor. Run `git diff 0320fb1 177740f` to review the skill snapshots and their build exclusions.
 - **Verification** — Clean install, lint, typecheck, build, sitemap tests, and audit passed. All eight HTML files matched the baseline. All 32 Chromium screenshot pairs matched across desktop and mobile, light and dark themes, both experience tabs, all blog pages, and the 404.
-- **Merge status** — The approved architecture, project skills, automated quality checks, and homepage redesign are in local `development`.
+- **Merge status** — The approved architecture, project skills, automated quality checks, and homepage redesign are in local `development` and `main`.
 
 ## Keeping this tracker current
 
