@@ -7,3 +7,13 @@ Include this guide in worker briefs. Read it alongside the [portfolio rules](../
 - Keep the handoff short. Record what changed, the checks that ran, and any blocker. After compaction, resume from the working diff and those notes.
 - Check the behavior that changed. Reuse passing results for unaffected areas and avoid repeating full builds or unrelated suites during review.
 - Use [Conventional Commits](review-and-merge.md) and get approval before merging.
+
+## Pi project trust
+
+Trust is local to the Pi agent config. Set it up when T3 reports that Pi skipped the project's settings, extensions, skills, prompts, MCP servers, or system prompt files.
+
+1. Open a terminal in the portfolio worktree. Run the Pi binary configured in T3 with the same `PI_CODING_AGENT_DIR` and `--agent-dir` override, if set.
+2. Choose **Trust** for the current portfolio folder at startup. If Pi is already open, run `/trust` and choose the portfolio folder.
+3. Start a fresh Pi thread in T3 from the same worktree so it loads the trusted project resources. Verify that startup lists the repository skills as project resources.
+
+In T3 launch arguments, `--approve` trusts project files for every run that uses those arguments. Use folder-specific trust to keep approval scoped to this checkout. The `--no-approve` flag skips project-local resources and suppresses the notice.
