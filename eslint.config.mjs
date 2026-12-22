@@ -1,11 +1,22 @@
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTypescript from "eslint-config-next/typescript";
+import tailwindcss from "eslint-plugin-tailwindcss";
 import { defineConfig, globalIgnores } from "eslint/config";
 
 export default defineConfig([
   ...nextVitals,
   ...nextTypescript,
   { rules: { "@next/next/no-img-element": "off" } },
+  {
+    files: ["src/**/*.{ts,tsx}"],
+    plugins: { tailwindcss },
+    settings: {
+      tailwindcss: { cssConfigPath: "./src/styles/globals.css" },
+    },
+    rules: {
+      "tailwindcss/enforces-canonical-classname": "warn",
+    },
+  },
   {
     files: ["src/{components,config,lib}/**/*.{ts,tsx}"],
     rules: {
