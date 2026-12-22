@@ -32,7 +32,7 @@ Follow the [development verification commands](workflow/verification.md#run-deve
 
 ## Review merged work
 
-- **Homepage update** — Squashed into local `development`. The update aligns homepage SEO and Experience summaries, adds skill entries and credential link icons, and introduces the continuous editorial background. The new résumé is linked from the homepage, with the original PDF URL still served. Lint, typecheck, static export, sitemap tests, and focused browser checks passed.
+- **Homepage update** — Squashed into `development` at `0676818` and fast-forwarded into local `main` with the Case Studies update. The update aligns homepage SEO and Experience summaries, adds skill entries and credential link icons, and introduces the continuous editorial background. The new résumé is linked from the homepage, with the original PDF URL still served. Lint, typecheck, static export, sitemap tests, and focused browser checks passed.
 - **Case Studies** — The four selectable case studies reached local `development` through `334eb90`. The static export and focused desktop and mobile interaction checks passed.
 - **Architecture diff** — Run `git diff 8395141 ff01fa4` to review the export comparison and refactor. Run `git diff 0320fb1 177740f` to review the skill snapshots and their build exclusions.
 - **Verification** — Clean install, lint, typecheck, build, sitemap tests, and audit passed. All eight HTML files matched the baseline. All 32 Chromium screenshot pairs matched across desktop and mobile, light and dark themes, both experience tabs, all blog pages, and the 404.
