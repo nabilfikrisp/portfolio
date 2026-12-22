@@ -99,15 +99,12 @@ export function FeaturedProject({ project, headingRef }: FeaturedProjectProps) {
           inverted
           className="mt-1"
         />
-        <div className="mt-0.5">
-          <ProjectDetails
-            projectTitle={project.title}
-            stack={stack}
-            titleNote={project.titleNote}
-            subtitle={project.subtitle}
-            inverted
-          />
-        </div>
+        <ProjectDetails
+          stack={stack}
+          titleNote={project.titleNote}
+          subtitle={project.subtitle}
+          className="mt-0.5"
+        />
       </div>
     </article>
   );
@@ -118,7 +115,10 @@ interface ProjectRowProps {
   onSelect: (projectId: string) => void;
 }
 
-/** A compact project entry that can be promoted into the featured panel. */
+/**
+ * A compact project entry whose Project details control promotes it into the
+ * featured panel.
+ */
 export function ProjectRow({ project, onSelect }: ProjectRowProps) {
   const rowId = `project-row-${project.id}`;
 
@@ -151,11 +151,11 @@ export function ProjectRow({ project, onSelect }: ProjectRowProps) {
         </ViewTransition>
         <button
           type="button"
-          aria-label={`Feature ${project.title}`}
+          aria-label={`Project details for ${project.title}`}
           onClick={() => onSelect(project.id)}
           className="focus-visible:outline-my-focus text-my-ink inline-flex min-h-11 shrink-0 items-center rounded-none px-1 text-[0.8rem] font-[740] underline underline-offset-4 focus-visible:outline-3 focus-visible:outline-offset-3 sm:min-h-[34px]"
         >
-          Feature
+          Project details
         </button>
       </div>
       <p className="text-my-ink mt-0.5 text-[0.9rem]">{project.description}</p>
@@ -164,13 +164,6 @@ export function ProjectRow({ project, onSelect }: ProjectRowProps) {
         <ProjectLinks
           liveUrl={project.liveUrl}
           sourceCodeUrl={project.sourceCodeUrl}
-        />
-        <ProjectDetails
-          projectTitle={project.title}
-          stack={formatProjectStack(project.skills)}
-          titleNote={project.titleNote}
-          subtitle={project.subtitle}
-          imageUrl={project.imageUrl}
         />
       </div>
     </article>

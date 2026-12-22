@@ -34,7 +34,7 @@ test("animates the swap through the View Transition API when motion is allowed",
   await page.goto("/");
   await page
     .locator('[data-project-row="twostrap"]')
-    .getByRole("button", { name: "Feature Twostrap.id" })
+    .getByRole("button", { name: "Project details for Twostrap.id" })
     .click();
 
   await expect(featuredHeading(page)).toHaveText("Twostrap.id");
@@ -60,7 +60,7 @@ test("still swaps the featured project when the browser has no View Transitions"
   const url = page.url();
   await page
     .locator('[data-project-row="yoga-gnn"]')
-    .getByRole("button", { name: "Feature Yoga GNN" })
+    .getByRole("button", { name: "Project details for Yoga GNN" })
     .click();
 
   await expect(featuredHeading(page)).toHaveText("Yoga GNN");
@@ -84,7 +84,7 @@ test("starts with toeps.id featured and keeps every project and link in the page
     projects.locator(`${FEATURED} a`, { hasText: "View Live" }),
   ).toHaveAttribute("href", "https://app.toeps.id");
 
-  // Compact rows keep their live/source links and stack disclosures.
+  // Compact rows keep their live/source links and a Project details control.
   const yoga = projects.locator('[data-project-row="yoga-gnn"]');
   await expect(yoga.getByRole("link", { name: "View Live" })).toHaveAttribute(
     "href",
@@ -94,9 +94,9 @@ test("starts with toeps.id featured and keeps every project and link in the page
     "href",
     "https://github.com/nabilfikrisp/yoga-gnn-app",
   );
-  await expect(yoga).toContainText(
-    "Graph Neural Network in Yoga Pose Classification",
-  );
+  await expect(
+    yoga.getByRole("button", { name: "Project details for Yoga GNN" }),
+  ).toBeVisible();
 });
 
 test("promotes a project in place on click and Enter without changing the URL", async ({
@@ -108,7 +108,7 @@ test("promotes a project in place on click and Enter without changing the URL", 
 
   // Click promotes the row to the featured panel and returns the old one.
   await projects.locator('[data-project-row="twostrap"]').getByRole("button", {
-    name: "Feature Twostrap.id",
+    name: "Project details for Twostrap.id",
   }).click();
   await expect(featuredHeading(page)).toHaveText("Twostrap.id");
   await expect(projects.locator('[data-project-row="toeps"]')).toHaveCount(1);
@@ -120,7 +120,7 @@ test("promotes a project in place on click and Enter without changing the URL", 
   // Keyboard activation promotes another project and focuses its heading.
   const yogaButton = projects
     .locator('[data-project-row="yoga-gnn"]')
-    .getByRole("button", { name: "Feature Yoga GNN" });
+    .getByRole("button", { name: "Project details for Yoga GNN" });
   await yogaButton.scrollIntoViewIfNeeded();
   await yogaButton.focus();
   await page.keyboard.press("Enter");
@@ -148,30 +148,44 @@ test("promotes a project immediately when motion is reduced", async ({
 
   await page
     .locator('[data-project-row="dicoding-forum"]')
-    .getByRole("button", { name: "Feature Dicoding Forum" })
+    .getByRole("button", { name: "Project details for Dicoding Forum" })
     .click();
 
   await expect(featuredHeading(page)).toHaveText("Dicoding Forum");
   expect(page.url()).toBe(url);
 });
 
-test("keeps project details keyboard-accessible after the swap", async ({
+test("shows a promoted project's details directly in the featured panel", async ({
   page,
 }) => {
   await page.goto("/");
   const projects = page.locator("#projects-section");
+  const featured = projects.locator(FEATURED);
 
-  await projects.locator('[data-project-row="tripl"]').getByRole("button", {
-    name: "Feature Tripl",
+  // The starting panel shows its stack without a disclosure.
+  await expect(featured.locator("details")).toHaveCount(0);
+  await expect(featured).toContainText(
+    "React, TypeScript, Tailwind CSS, NestJS, PostgreSQL",
+  );
+
+  await projects.locator('[data-project-row="yoga-gnn"]').getByRole("button", {
+    name: "Project details for Yoga GNN",
   }).click();
-  await expect(featuredHeading(page)).toHaveText("Tripl");
+  await expect(featuredHeading(page)).toHaveText("Yoga GNN");
 
-  const details = projects.locator(`${FEATURED} details`);
-  await expect(details).not.toHaveAttribute("open");
-  await details.locator("summary").focus();
-  await page.keyboard.press("Enter");
-  await expect(details).toHaveAttribute("open", "");
-  await expect(details).toContainText("React, JavaScript, Express.js, Jest, MongoDB");
+  // The thesis note, year, stack, and screenshot are visible in the panel.
+  await expect(featured.locator("details")).toHaveCount(0);
+  await expect(featured).toContainText(
+    "Thesis: Implementation of Graph Neural Network in Yoga Pose Classification System",
+  );
+  await expect(featured).toContainText("2024");
+  await expect(featured).toContainText(
+    "React, TypeScript, Tailwind CSS, Python (Flask, PyTorch)",
+  );
+  await expect(featured.locator("img")).toHaveAttribute(
+    "src",
+    /yoga-gnn\.png$/,
+  );
 });
 
 test("exposes the desktop masthead links and footer contact details", async ({

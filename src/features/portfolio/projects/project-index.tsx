@@ -26,8 +26,9 @@ interface ProjectIndexProps {
 
 /**
  * Interactive project index. The selected project renders in the featured
- * panel and every other project is a compact row whose Feature button swaps
- * it into the panel without changing the URL.
+ * panel with its details visible, and every other project is a compact row
+ * whose Project details control swaps it into the panel without changing the
+ * URL.
  *
  * Each project keeps stable view-transition names for its surface and title
  * whether it is in the panel or a row, so promoting a project moves its
