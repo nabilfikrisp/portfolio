@@ -7,7 +7,7 @@ export const WORKS: WorkExperience[] = [
     title: "Full Stack Engineer",
     company: "Datacakra",
     employmentType: "Contracted to Bank BTN",
-    date: "Oct 2025 – Present",
+    date: "Oct 2025 - Present",
     location: "Jakarta, Indonesia",
     stack: [
       "TypeScript",
@@ -32,15 +32,20 @@ export const WORKS: WorkExperience[] = [
     roles: [
       {
         title: "Full Stack Engineer",
-        date: "Mid-Oct 2026 – Present",
+        date: "Oct 2026 - Present",
         label: "Promoted",
         description:
           "Promoted after resolving roughly 300 backend and frontend defects from the BaaS platform's SIT backlog, around 60% of the total.",
-        descriptionList: [],
+        descriptionList: [
+          "Worked with **Indosat Ooredoo Hutchison (IOH)** during UAT on **around five features**, agreeing on WebView behavior inside the partner app, including receipt downloads, beyond what the API contracts specified.",
+          "Contributed **around 16 Open API endpoints** to the BaaS platform following **Bank Indonesia's SNAP**.",
+          "Contributed **around 10 REST endpoints** to an **AS/400 core banking gateway** using **JT400**, and helped migrate its REST API from Node.js to **Go**.",
+          "Worked with **four teams** to integrate services into the BaaS platform and resolve issues found during testing.",
+        ],
       },
       {
         title: "Frontend Engineer",
-        date: "Oct 2025 – Mid-Oct 2026",
+        date: "Oct 2025 - Oct 2026",
         description:
           "Worked on Bank BTN mobile banking integrations through Datacakra, focusing on React WebViews, biometric SDK abstraction, and Express.js API adapters.",
         descriptionList: [
@@ -51,15 +56,6 @@ export const WORKS: WorkExperience[] = [
         ],
       },
     ],
-    selectedWork: {
-      heading: "Selected work at Datacakra",
-      items: [
-        "Worked with **Indosat Ooredoo Hutchison (IOH)** during UAT on **around five features**, agreeing on WebView behavior inside the partner app, including receipt downloads, beyond what the API contracts specified.",
-        "Contributed **around 16 Open API endpoints** to the BaaS platform following **Bank Indonesia's SNAP**.",
-        "Contributed **around 10 REST endpoints** to an **AS/400 core banking gateway** using **JT400**, and helped migrate its REST API from Node.js to **Go**.",
-        "Worked with **four teams** to integrate services into the BaaS platform and resolve issues found during testing.",
-      ],
-    },
   },
   {
     id: "octoscript",
@@ -67,7 +63,7 @@ export const WORKS: WorkExperience[] = [
     title: "Frontend Developer",
     company: "Octoscript",
     employmentType: "Project Based",
-    date: "Oct 2024 – Feb 2025",
+    date: "Oct 2024 - Feb 2025",
     location: "Bandung, Indonesia",
     stack: [
       "TypeScript",
@@ -94,7 +90,7 @@ export const WORKS: WorkExperience[] = [
     title: "Fullstack Developer Mentor",
     company: "Dicoding Indonesia",
     employmentType: "Part-time",
-    date: "Feb 2024 – Aug 2024",
+    date: "Feb 2024 - Aug 2024",
     location: "Bandung, Indonesia",
     stack: [
       "TypeScript",
@@ -121,7 +117,7 @@ export const WORKS: WorkExperience[] = [
     title: "Full Stack Developer",
     company: "LKP Neo Spectra English",
     employmentType: "Project Based",
-    date: "Dec 2023 – Aug 2024",
+    date: "Dec 2023 - Aug 2024",
     location: "Jatinangor, Indonesia",
     stack: [
       "TypeScript",
@@ -147,7 +143,7 @@ export const WORKS: WorkExperience[] = [
     title: "Frontend Developer",
     company: "PT Docheck Bagi Indonesia",
     employmentType: "Intern",
-    date: "Aug 2023 – Nov 2023",
+    date: "Aug 2023 - Nov 2023",
     description:
       "Contributed to the development of the wool.id project using Next.js",
     descriptionList: [
@@ -162,7 +158,7 @@ export const WORKS: WorkExperience[] = [
     title: "Full Stack Developer",
     company: "Universitas Padjadjaran",
     employmentType: "Contract",
-    date: "Jul 2023 – Sep 2023",
+    date: "Jul 2023 - Sep 2023",
     description:
       "Worked on Prabu 2023, an annual new student admission event at Padjadjaran University, using Laravel.",
     descriptionList: [
@@ -176,7 +172,7 @@ export const WORKS: WorkExperience[] = [
     title: "Full Stack Developer",
     company: "LKP Neo Spectra English",
     employmentType: "Project Based",
-    date: "Feb 2023 – May 2023",
+    date: "Feb 2023 - May 2023",
     description: "Built v1 of toeps.id using Laravel and Firebase",
     descriptionList: [
       "Handled the frontend and backend of the app independently.",
@@ -189,7 +185,7 @@ export const WORKS: WorkExperience[] = [
     title: "Full Stack Developer",
     company: "BEM Kema FEB Unpad",
     employmentType: "Project Based",
-    date: "Jun 2022 – Sep 2022",
+    date: "Jun 2022 - Sep 2022",
     description: "Developed a voting app for their award event.",
     descriptionList: ["Used by around 200 total users."],
   },
@@ -200,7 +196,7 @@ export const EDUCATIONS: EducationHistory[] = [
     imageUrl: "/assets/experiences/educations/unpad.png",
     title: "Bachelor of Computer Science",
     institute: "Universitas Padjadjaran",
-    date: "2020 – 2024",
+    date: "2020 - 2024",
     detail: "CGPA 3.90/4.00",
   },
   {
@@ -213,7 +209,7 @@ export const EDUCATIONS: EducationHistory[] = [
     imageUrl: "/assets/experiences/educations/sman5.png",
     title: "High School Graduate",
     institute: "SMAN 5 Bandung",
-    date: "2017 – 2020",
+    date: "2017 - 2020",
   },
 ];
 

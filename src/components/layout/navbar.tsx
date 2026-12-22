@@ -1,4 +1,6 @@
 import { ThemeToggle } from "@/components/theme/theme-toggle";
+import { EDITORIAL_NAV_LINKS } from "./nav-links";
+import { CompactNav } from "./navbar-compact";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 
@@ -52,36 +54,37 @@ export function Navbar({ variant = "baseline" }: NavbarProps) {
 
 function EditorialNavbar() {
   return (
-    <header className="border-my-ink bg-my-shell sticky top-0 z-50 border-b-2">
+    <header
+      data-site-header
+      className="border-my-rule bg-my-shell sticky top-0 z-50 border-b"
+    >
       <nav
-        className={cn(
-          "max-width-app flex min-h-14 items-center gap-3.5",
-          "motion-safe:animate-spring-down",
-        )}
+        aria-label="Main"
+        className="max-width-app flex min-h-[61px] items-center gap-3.5"
       >
         <Link
-          href="/"
-          className={cn(
-            "text-my-ink font-heading mr-auto text-[23px] leading-none font-[650] tracking-[-0.035em] hover:cursor-pointer",
-            "not-motion-safe:hover:underline",
-          )}
+          href="#page-top"
+          className="text-my-ink font-heading focus-visible:outline-my-focus mr-auto text-[23px] leading-none font-[650] tracking-[-0.035em] focus-visible:outline-3 focus-visible:outline-offset-3 hover:cursor-pointer not-motion-safe:hover:underline"
         >
           nabilfikrisp
         </Link>
 
-        <ul className="ml-auto flex w-fit items-center gap-3.5">
-          <li>
-            <ThemeToggle variant="editorial" />
-          </li>
-          <li>
-            <Link
-              href="/blogs"
-              className="text-my-ink focus-visible:outline-my-focus inline-grid min-h-11 min-w-11 place-content-center font-bold underline-offset-4 hover:underline focus-visible:outline-3 focus-visible:outline-offset-3"
-            >
-              Blog
-            </Link>
-          </li>
+        <ul className="hidden items-center gap-[clamp(12px,2.3vw,30px)] min-[620px]:flex">
+          {EDITORIAL_NAV_LINKS.map((link) => (
+            <li key={link.href}>
+              <Link
+                href={link.href}
+                className="text-my-ink focus-visible:outline-my-focus flex min-h-11 items-center text-[0.875rem] font-bold underline-offset-4 hover:underline focus-visible:outline-3 focus-visible:outline-offset-3"
+              >
+                {link.label}
+              </Link>
+            </li>
+          ))}
         </ul>
+
+        <CompactNav links={EDITORIAL_NAV_LINKS} />
+
+        <ThemeToggle variant="editorial" />
       </nav>
     </header>
   );

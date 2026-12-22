@@ -4,11 +4,11 @@ Build from the current portfolio and the résumé supplied after design approval
 
 ## Datacakra
 
-**Full Stack Engineer, Mid-Oct 2026 – Present.** Nabil was promoted in mid-October after resolving roughly 300 backend and frontend defects from the BaaS platform's SIT backlog, around 60% of the total. Treat the fixes as evidence behind the promotion.
+**Full Stack Engineer, Oct 2026 - Present.** Nabil was promoted in mid-October after resolving roughly 300 backend and frontend defects from the BaaS platform's SIT backlog, around 60% of the total. Use the month-only date on the page. Treat the fixes as evidence behind the promotion.
 
-**Frontend Engineer, Oct 2025 – Mid-Oct 2026.** Built most of the BaaS WebView's 100+ screens. Retain the existing Bank BTN mobile integrations, React WebViews, biometric SDK abstraction, and Express.js legacy-response adapters.
+**Frontend Engineer, Oct 2025 - Oct 2026.** Built most of the BaaS WebView's 100+ screens. Retain the existing Bank BTN mobile integrations, React WebViews, biometric SDK abstraction, and Express.js legacy-response adapters.
 
-**Selected work at Datacakra.** The résumé places the following work at this employer without specifying the phase. Keep it under the company as a whole.
+Include the following work as bullets under Full Stack Engineer alongside the promotion evidence.
 
 - Worked with Indosat Ooredoo Hutchison (IOH) during UAT on around five features. Agreed on the WebView behavior inside the partner app, including receipt downloads, beyond what the API contracts specified.
 - Contributed around 16 Open API endpoints to the BaaS platform following Bank Indonesia's SNAP.

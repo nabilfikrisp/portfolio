@@ -22,11 +22,6 @@ export interface WorkExperience {
   descriptionList: string[];
   /** Role history for employers with more than one role. */
   roles?: readonly WorkRole[];
-  /** Company-level work that is not tied to a single role period. */
-  selectedWork?: {
-    heading?: string;
-    items: readonly string[];
-  };
 }
 
 export interface EducationHistory {

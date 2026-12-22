@@ -1,10 +1,13 @@
 import type { Project } from "./types";
 
+/** The project shown in the featured panel before the visitor picks another. */
+export const DEFAULT_FEATURED_PROJECT_ID = "toeps";
+
 export const PROJECTS: Project[] = [
   {
     id: "toeps",
     title: "toeps.id",
-    description: "My Work for LKP Neo Spectra English",
+    description: "My Work for LKP Neo Spectra English. Reached 22,000+ users.",
     imageUrl: "/assets/projects/toeps.png",
     liveUrl: "https://app.toeps.id",
     skills: ["react", "typescript", "tailwindcss", "nestjs", "postgresql"],

@@ -1,4 +1,12 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+
+/** The homepage masthead collapses its links into a menu below 620px. */
+async function revealSiteNav(page: Page) {
+  const summary = page.locator("nav[aria-label='Main'] summary");
+  if (await summary.isVisible()) {
+    await summary.click();
+  }
+}
 
 const existingPostPaths = [
   "/blogs/clean-architecture",
@@ -9,6 +17,7 @@ const existingPostPaths = [
 
 test("opens published articles from the blog index", async ({ page }) => {
   await page.goto("/");
+  await revealSiteNav(page);
   await page
     .getByRole("navigation")
     .getByRole("link", { name: "Blog" })

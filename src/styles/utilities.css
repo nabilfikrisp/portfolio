@@ -6,3 +6,47 @@
 @utility px-app {
   @apply px-4;
 }
+
+/* Promoting a project keeps its title in place as one shared element: the
+   promoted title moves from its row into the panel, and the previous title
+   moves back into the list. Titles swap at full resolution (no scaled raster
+   ghosting) while the panel itself cross-fades its photo and copy. */
+::view-transition-group(.project-title-morph) {
+  animation-duration: 300ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+::view-transition-old(.project-title-morph) {
+  display: none;
+}
+
+::view-transition-new(.project-title-morph) {
+  animation: none;
+  object-fit: none;
+  object-position: left top;
+}
+
+::view-transition-group(.project-panel-morph),
+::view-transition-old(.project-panel-morph),
+::view-transition-new(.project-panel-morph) {
+  animation-duration: 240ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Every changing region is a named participant, so the page-wide snapshot has
+   nothing left to cross-fade. Keep it still on the homepage shell in case a
+   later element joins the same update. */
+html:has([data-shell="editorial"])::view-transition-old(root),
+html:has([data-shell="editorial"])::view-transition-new(root) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(.project-title-morph),
+  ::view-transition-new(.project-title-morph),
+  ::view-transition-group(.project-panel-morph),
+  ::view-transition-old(.project-panel-morph),
+  ::view-transition-new(.project-panel-morph) {
+    animation: none;
+  }
+}

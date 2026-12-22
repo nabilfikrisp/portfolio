@@ -1,5 +1,13 @@
 import { expect, test, type Page } from "@playwright/test";
 
+/** The homepage masthead collapses its links into a menu below 620px. */
+async function revealSiteNav(page: Page) {
+  const summary = page.locator("nav[aria-label='Main'] summary");
+  if (await summary.isVisible()) {
+    await summary.click();
+  }
+}
+
 async function chooseTheme(page: Page, name: "Dark" | "Light" | "System") {
   await page.getByRole("button", { name: "Toggle theme" }).click();
   await page.getByRole("menuitem", { name, exact: true }).click();
@@ -14,6 +22,7 @@ test("keeps an explicit theme across navigation and reload", async ({
   await chooseTheme(page, "Dark");
   await expect(root).toContainClass("dark");
 
+  await revealSiteNav(page);
   await page
     .getByRole("navigation")
     .getByRole("link", { name: "Blog" })

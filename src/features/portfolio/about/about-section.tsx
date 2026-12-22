@@ -14,14 +14,13 @@ export function AboutSection({ className }: AboutSectionProps) {
         About Me
       </h2>
       <p className="text-my-ink max-w-[70ch] text-lg leading-relaxed">
-        Hello, my name is Muhammad{" "}
-        <strong className="font-semibold">Nabil Fikri</strong>
-        &nbsp;Sudjarpadi Putra. I&apos;m a fullstack developer with{" "}
-        <strong className="font-semibold">1+ years of experience</strong>{" "}
-        building user-focused web applications with React, Next.js, and
-        Express/Nest.js. My strongest work is in frontend development for
-        banking products, and I&apos;m actively expanding my backend, database,
-        and system design skills to design more complete and reliable systems.
+        I&apos;m Muhammad Nabil Fikri Sudjarpadi Putra, a full-stack engineer at
+        Datacakra, contracted to Bank BTN. I work on partner-facing WebViews and
+        backend integrations, including SNAP-based APIs and an AS/400 core
+        banking gateway. Before banking, I built toeps.id end to end. It reached
+        more than 22,000 users, and its Duitku integration automated 87% of over
+        20,000 transactions. I&apos;m now deepening my focus on backend systems
+        design.
       </p>
     </section>
   );

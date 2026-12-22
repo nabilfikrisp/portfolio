@@ -1,4 +1,4 @@
-import type { Skill } from "./types";
+import type { Skill, SkillGroup } from "./types";
 
 export const SKILLS = [
   {
@@ -14,8 +14,9 @@ export const SKILLS = [
     category: "language",
   },
   {
+    // One Python entry covers the language and the frameworks used with it.
     slug: "python",
-    name: "Python",
+    name: "Python (Flask, PyTorch)",
     iconUrl: "/assets/icons/skills/python.svg",
     category: "language",
   },
@@ -146,12 +147,6 @@ export const SKILLS = [
     category: "language",
   },
   {
-    slug: "python-ml",
-    name: "Python (Flask, PyTorch)",
-    iconUrl: "/assets/icons/skills/python.svg",
-    category: "language",
-  },
-  {
     slug: "docker",
     name: "Docker",
     iconUrl: "/assets/icons/skills/more.svg",
@@ -172,3 +167,48 @@ export const SKILLS = [
 ] as const satisfies readonly Skill[];
 
 export type SkillId = (typeof SKILLS)[number]["slug"];
+
+/**
+ * The homepage Skills index groups every skill into the approved category
+ * rows. Order inside a row matches the approved mockup; every slug in
+ * `SKILLS` is listed exactly once.
+ */
+export const SKILL_GROUPS: readonly SkillGroup[] = [
+  {
+    category: "language",
+    label: "Languages",
+    skillSlugs: ["typescript", "javascript", "go", "php", "python"],
+  },
+  {
+    category: "frontend",
+    label: "Frontend",
+    skillSlugs: [
+      "react",
+      "nextjs",
+      "tailwindcss",
+      "tanstack-query",
+      "zustand",
+      "redux",
+    ],
+  },
+  {
+    category: "backend",
+    label: "Backend",
+    skillSlugs: ["expressjs", "nestjs", "rest-api", "graphql"],
+  },
+  {
+    category: "database",
+    label: "Databases",
+    skillSlugs: ["postgresql", "prisma", "mongodb", "nosql"],
+  },
+  {
+    category: "testing",
+    label: "Testing",
+    skillSlugs: ["jest", "cypress", "playwright", "vitest"],
+  },
+  {
+    category: "tool",
+    label: "Tools & delivery",
+    skillSlugs: ["git", "figma", "docker", "ci-cd"],
+  },
+];

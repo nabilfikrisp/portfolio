@@ -2,6 +2,12 @@ import { cn } from "@/lib/utils";
 import { renderHighlights } from "./render-highlights";
 import type { WorkExperience } from "./types";
 
+/**
+ * Entries always show their role, company, dates, description, location, and
+ * stack. Only a non-featured entry's bullet list sits behind a native
+ * `details` toggle, so the bullets stay in the static HTML and expand in place
+ * without JavaScript. The featured company shows its complete history.
+ */
 export function WorkEntry({ work }: { work: WorkExperience }) {
   const isFeatured = (work.roles?.length ?? 0) > 0;
 
@@ -11,7 +17,7 @@ export function WorkEntry({ work }: { work: WorkExperience }) {
 
   return (
     <article className="border-my-ink relative border-t pt-4">
-      <TimelineDot className="top-[31px]" />
+      <TimelineDot className="top-7.75" />
       <h3 className="font-heading text-[clamp(24px,3.2vw,40px)] leading-[1.08] font-[560] tracking-[-0.035em] text-balance">
         {work.title}
       </h3>
@@ -25,10 +31,17 @@ export function WorkEntry({ work }: { work: WorkExperience }) {
           {work.date}
         </p>
       </div>
-      <EntryCopy
-        description={work.description}
-        items={work.descriptionList}
-      />
+
+      <div className="mt-3 max-w-[70ch]">
+        <p className="max-w-[65ch] font-[730]">{work.description}</p>
+        {work.descriptionList.length > 0 && (
+          <details className="group">
+            <DisclosureSummary label={`${work.title} at ${work.company}`} />
+            <BulletList items={work.descriptionList} />
+          </details>
+        )}
+      </div>
+
       <EntryMeta
         location={work.location}
         stack={work.stack}
@@ -91,30 +104,20 @@ function FeaturedEntry({ work }: { work: WorkExperience }) {
                 </p>
               )}
               <div className="mt-2">
-                <RoleCopy
-                  description={role.description}
-                  items={role.descriptionList}
-                  emphasized={index === 0}
-                />
+                <p
+                  className={`max-w-[58ch] ${
+                    index === 0
+                      ? "font-sans text-[clamp(17px,1.65vw,23px)] leading-[1.36] font-semibold tracking-[-0.015em]"
+                      : ""
+                  }`}
+                >
+                  {role.description}
+                </p>
+                <BulletList items={role.descriptionList} />
               </div>
             </li>
           ))}
         </ol>
-
-        {work.selectedWork && (
-          <section className="mt-5">
-            <h4 className="text-my-subtle text-[0.815rem] font-[760] tracking-wide uppercase">
-              {work.selectedWork.heading}
-            </h4>
-            <ul className="marker:text-my-work-rule mt-2 max-w-[70ch] list-outside list-disc space-y-1.5 pl-5">
-              {work.selectedWork.items.map((item) => (
-                <li key={item}>
-                  {renderHighlights(item, { className: "font-semibold" })}
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
 
         <EntryMeta
           location={work.location}
@@ -123,6 +126,39 @@ function FeaturedEntry({ work }: { work: WorkExperience }) {
         />
       </div>
     </article>
+  );
+}
+
+/**
+ * Native `details` exposes its open state to CSS through `group-open`, so the
+ * read-more control needs no JavaScript. The control is labeled by the entry
+ * it belongs to.
+ */
+function DisclosureSummary({ label }: { label: string }) {
+  return (
+    <summary
+      className={cn(
+        "text-my-ink focus-visible:outline-my-focus mt-2 inline-flex min-h-11 cursor-pointer items-center text-sm font-bold underline underline-offset-4 focus-visible:outline-3 focus-visible:outline-offset-4",
+        "[&::-webkit-details-marker]:hidden list-none",
+      )}
+    >
+      <span className="sr-only">Details for {label}: </span>
+      <span className="group-open:hidden">Read more</span>
+      <span className="hidden group-open:inline">Read less</span>
+    </summary>
+  );
+}
+
+function BulletList({ items }: { items: readonly string[] }) {
+  if (items.length === 0) return null;
+  return (
+    <ul className="marker:text-my-work-rule mt-2 max-w-[70ch] list-outside list-disc space-y-1 pl-5">
+      {items.map((item) => (
+        <li key={item}>
+          {renderHighlights(item, { className: "font-semibold" })}
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -169,62 +205,6 @@ function CompanyMark({
         </div>
       )}
     </div>
-  );
-}
-
-function EntryCopy({
-  description,
-  items,
-}: {
-  description: string;
-  items: readonly string[];
-}) {
-  return (
-    <div className="mt-3 max-w-[70ch]">
-      <p className="max-w-[65ch] font-[730]">{description}</p>
-      {items.length > 0 && (
-        <ul className="marker:text-my-work-rule mt-2.5 list-outside list-disc space-y-1 pl-5">
-          {items.map((item) => (
-            <li key={item}>
-              {renderHighlights(item, { className: "font-semibold" })}
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
-  );
-}
-
-function RoleCopy({
-  description,
-  items,
-  emphasized,
-}: {
-  description: string;
-  items: readonly string[];
-  emphasized: boolean;
-}) {
-  return (
-    <>
-      <p
-        className={`max-w-[58ch] ${
-          emphasized
-            ? "font-sans text-[clamp(17px,1.65vw,23px)] leading-[1.36] font-semibold tracking-[-0.015em]"
-            : ""
-        }`}
-      >
-        {description}
-      </p>
-      {items.length > 0 && (
-        <ul className="marker:text-my-work-rule mt-2 max-w-[70ch] list-outside list-disc space-y-1 pl-5">
-          {items.map((item) => (
-            <li key={item}>
-              {renderHighlights(item, { className: "font-semibold" })}
-            </li>
-          ))}
-        </ul>
-      )}
-    </>
   );
 }
 

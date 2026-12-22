@@ -13,6 +13,7 @@ export default function HomeLayout({
 }) {
   return (
     <div
+      id="page-top"
       data-shell="editorial"
       className={cn("homepage-surface flex flex-1 flex-col")}
     >

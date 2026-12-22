@@ -28,3 +28,10 @@ related_targets: ["src/app/(site)/(home)/layout.tsx"]
 ## Content
 
 Use the [homepage content notes](../../docs/design/homepage-content.md) to combine the current portfolio and the supplied résumé. The approved mockup shows the layout with temporary Datacakra role text. Nabil clarified that the promotion took place in mid-October 2026.
+
+## Review revisions
+
+The [approved section mockup](../../docs/design/homepage-sections-approved.html) updates the homepage navigation, Skills index, Projects list, and contact footer. It shows a shortened Experience sample to keep the review focused.
+
+- Keep Work followed by Education on one timeline rail. Datacakra stays fully expanded. Later roles keep their descriptions and metadata visible and disclose just the bullets.
+- The Projects section starts with toeps.id featured. Activating another project moves it into the featured panel on the same page, with a short shared-element transition. Keep project links, descriptions, screenshots, and stack details accessible. Apply the new selection immediately when motion is reduced or unsupported.

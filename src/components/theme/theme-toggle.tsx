@@ -42,8 +42,8 @@ export function ThemeToggle({ variant = "default" }: ThemeToggleProps) {
               "border-my-rule min-h-11 min-w-11 rounded-none rounded-ee-xl border bg-transparent focus-visible:ring-[3px] dark:bg-transparent dark:hover:bg-transparent",
             )}
           >
-            <Sun className="h-[18px] w-[18px] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" />
-            <Moon className="absolute h-[18px] w-[18px] scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" />
+            <Sun className="size-4.5 scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" />
+            <Moon className="absolute size-4.5 scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" />
             <span className="sr-only">Toggle theme</span>
           </Button>
         </DropdownMenuTrigger>
