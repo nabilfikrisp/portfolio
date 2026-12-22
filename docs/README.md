@@ -10,6 +10,7 @@
 
 ## Workflow
 
+- [Project skills](workflow/skills.md) lists the local skill entry points and runtime requirements.
 - [Verification](workflow/verification.md) lists checks by change type.
 - [Review and merge](workflow/review-and-merge.md) explains how to hand off work for approval.
 

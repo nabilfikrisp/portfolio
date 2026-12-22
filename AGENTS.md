@@ -11,6 +11,7 @@
 
 | Task                                                         | Guide                                                  |
 | ------------------------------------------------------------ | ------------------------------------------------------ |
+| Choose a design, React, or browser skill                     | [Project skills](docs/workflow/skills.md)              |
 | Start a phase, prepare a review, or record a merge           | [Update the roadmap](docs/roadmap.md)                  |
 | Write or review code, interfaces, or types                   | [Readable code](docs/engineering/readable-code.md)     |
 | Add, move, or share code                                     | [Architecture](docs/engineering/architecture.md)       |

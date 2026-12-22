@@ -42,3 +42,4 @@ next-env.d.ts
 
 # local files
 *.local.*
+/.agents/skills/impeccable/scripts/bin/

@@ -9,3 +9,6 @@ node_modules
 # package manager
 pnpm-lock.yaml
 pnpm-workspace.yaml
+
+# Third-party skill snapshots
+.agents/skills/
