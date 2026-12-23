@@ -28,6 +28,37 @@ test("shows the portfolio and its sections", async ({ page }) => {
   await expect(page.getByRole("contentinfo")).toBeVisible();
 });
 
+test("moves one background shine with scroll and respects reduced motion", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  await page.evaluate(() => document.fonts.ready);
+
+  const shine = page.locator(".homepage-curve-shine");
+  await expect(shine).toHaveCount(1);
+  await expect(shine).toBeVisible();
+  const start = await shine.evaluate(
+    (element) => element.getBoundingClientRect().y,
+  );
+
+  await page.evaluate(() => window.scrollTo({ top: 600, behavior: "instant" }));
+  await expect
+    .poll(() => shine.evaluate((element) => element.getBoundingClientRect().y))
+    .toBeGreaterThan(start);
+
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  await expect
+    .poll(() => shine.evaluate((element) => element.getBoundingClientRect().y))
+    .toBeCloseTo(start, 1);
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(shine).toBeHidden();
+  await expect(page.locator(".homepage-background")).toBeVisible();
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await expect(shine).toBeVisible();
+});
+
 test("renders an independent Education section after Experience", async ({
   page,
 }) => {

@@ -49,6 +49,16 @@ Lint, typecheck, the static build, three sitemap checks, and 40 Playwright tests
 
 The approved candidate `7f24a06` was squashed into `development`.
 
+## Phase 11 · Homepage curve shine
+
+**Status · Complete on local `development`**
+
+The homepage keeps its sage curve and adds faint arcs in the opposite margin. A single shine follows the main curve as visitors scroll. The static curves remain visible with reduced motion. The blog keeps the original sage curve.
+
+Lint, typecheck, static export, three sitemap checks, and 42 Chromium tests passed. All eight exported HTML files match `64f2b71` for content, links, image references, and SEO metadata. Homepage section geometry matched at 375, 768, 1280, and 1920 px in both themes. Blog archive screenshots matched in both themes at 1280 px.
+
+The approved candidate `e6653ff` was squashed into `development`.
+
 ## Phase 4 evidence
 
 Follow the [development verification commands](workflow/verification.md#run-development-quality-checks) to reproduce these results on Node 24.

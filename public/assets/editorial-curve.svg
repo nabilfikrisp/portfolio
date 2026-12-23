@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+  <defs>
+    <path id="curve" d="M965 0C965 195 35 290 35 500C35 710 965 805 965 1000" fill="none" vector-effect="non-scaling-stroke"/>
+    <linearGradient id="sage" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="0">
+      <stop offset="0" stop-color="#80a69c"/>
+      <stop offset=".05" stop-color="#80a69c" stop-opacity=".85"/>
+      <stop offset=".12" stop-color="#80a69c" stop-opacity=".32"/>
+      <stop offset=".29" stop-color="#80a69c" stop-opacity=".07"/>
+      <stop offset=".71" stop-color="#80a69c" stop-opacity=".07"/>
+      <stop offset=".88" stop-color="#80a69c" stop-opacity=".32"/>
+      <stop offset=".95" stop-color="#80a69c" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#80a69c"/>
+    </linearGradient>
+  </defs>
+  <use href="#curve" stroke="url(#sage)" stroke-opacity=".6" stroke-width="1.15"/>
+</svg>

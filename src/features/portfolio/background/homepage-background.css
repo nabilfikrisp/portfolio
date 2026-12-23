@@ -1,0 +1,48 @@
+.homepage-background-surface {
+  position: relative;
+  isolation: isolate;
+}
+
+.homepage-background {
+  --shine-body: #2f987f;
+  --shine-tip: #106b60;
+
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+  background-image: url("./companion-curve.svg");
+  background-repeat: repeat-y;
+  background-size: 100% var(--editorial-curve-cycle);
+}
+
+.dark .homepage-background {
+  --shine-body: #83e4cf;
+  --shine-tip: #e9fff7;
+}
+
+.homepage-curve-cycle {
+  position: absolute;
+  width: 0;
+  height: var(--editorial-curve-cycle);
+  visibility: hidden;
+}
+
+.homepage-curve-shine {
+  position: absolute;
+  inset: 0 0 auto;
+  visibility: hidden;
+  mask-image: linear-gradient(
+    to right,
+    #000 12%,
+    rgb(0 0 0 / 0.36) 32% 68%,
+    #000 88%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .homepage-curve-shine {
+    display: none;
+  }
+}

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="right" x1="0" y1="335" x2="0" y2="635" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#80a69c" stop-opacity="0"/>
+      <stop offset=".38" stop-color="#80a69c" stop-opacity=".38"/>
+      <stop offset=".56" stop-color="#80a69c" stop-opacity=".57"/>
+      <stop offset=".78" stop-color="#80a69c" stop-opacity=".30"/>
+      <stop offset="1" stop-color="#80a69c" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="left-start" x1="0" y1="0" x2="0" y2="117" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#80a69c" stop-opacity=".52"/>
+      <stop offset="1" stop-color="#80a69c" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="left-end" x1="0" y1="872" x2="0" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#80a69c" stop-opacity="0"/>
+      <stop offset="1" stop-color="#80a69c" stop-opacity=".52"/>
+    </linearGradient>
+  </defs>
+  <path d="M876 335 C935 395 979 437 979 492 S938 594 856 635" stroke="url(#right)" fill="none" stroke-width="1" vector-effect="non-scaling-stroke"/>
+  <path d="M44 0 C44 47 67 86 113 117" stroke="url(#left-start)" fill="none" stroke-width="1" vector-effect="non-scaling-stroke"/>
+  <path d="M126 872 C74 907 44 957 44 1000" stroke="url(#left-end)" fill="none" stroke-width="1" vector-effect="non-scaling-stroke"/>
+</svg>
