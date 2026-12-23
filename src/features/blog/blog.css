@@ -90,7 +90,8 @@
   text-decoration-line: underline;
 }
 
-.blog-surface a:focus-visible {
+.blog-surface a:focus-visible,
+.blog-prose pre:focus-visible {
   outline: 3px solid var(--my-focus);
   outline-offset: 4px;
 }

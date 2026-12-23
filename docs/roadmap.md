@@ -1,12 +1,12 @@
 # Portfolio revamp
 
-**Current focus · Homepage integrated into main locally**
+**Current status · Revamp verified on development**
 
-Last updated 2026-12-22
+Last updated 2026-12-23
 
 `development` includes the approved technical SEO and architecture changes and all seven [project skills](workflow/skills.md). The Phase 4 quality checks are also in `development` at `3770065`.
 
-**Next step** — Final verification of the local release candidate. The approved homepage reached `development` through `67fa349`, then `main` was fast-forwarded from `development`. The static build and 16 focused Projects browser checks passed in an isolated checkout. The first hosted [development CI run](../.github/workflows/quality.yml) is pending.
+**Next step** — The verified blog accessibility fix in `development` is ready for a separately approved release. The production sitemap check passed after the Cloudflare Pages build command was corrected.
 
 ## Phases
 
@@ -19,7 +19,7 @@ Last updated 2026-12-22
 | 4 · Automated quality checks       | Complete | Desktop and mobile Playwright checks, sitemap tests, and [development CI](../.github/workflows/quality.yml) merged in `3770065`. |
 | 5 · Impeccable design discovery    | Complete | The homepage mockup and direction are approved.                                                                                  |
 | 6 · Design implementation          | Complete | The approved homepage and combined résumé content were verified locally and merged through `67fa349`.                            |
-| 7 · Final verification             | Planned  | Check accessibility, performance, interactions, responsive layouts, content, SEO, and the Cloudflare Pages static export.        |
+| 7 · Final verification             | Complete | Local verification and production sitemap checks passed. The approved blog accessibility fix is in `development`.                |
 
 ## Phase 4 evidence
 
@@ -27,8 +27,16 @@ Follow the [development verification commands](workflow/verification.md#run-deve
 
 - Clean install, lint, typecheck, build, all three sitemap tests, and all 16 browser tests (Chromium desktop and mobile) passed locally.
 - All eight exported HTML files matched the baseline for content and metadata. Stylesheets, assets, robots instructions, and sitemap files matched byte for byte.
-- The [development CI workflow](../.github/workflows/quality.yml) configuration passed validation. The first hosted run is pending.
+- The [hosted development CI run for `bc5d533`](https://github.com/nabilfikrisp/portfolio/actions/runs/51270128154) passed on Node 24, including the browser suite and sitemap tests.
 - Tests run separately from the Cloudflare Pages build. CI triggers are limited to pushes to `development` and pull requests targeting it.
+
+## Phase 7 evidence
+
+- `bc5d533` is on `development` and `main`. The six public pages and the 404 served by Cloudflare match the local export for content, links, image references, metadata, and structured data. The four articles also match the pre-redesign export for article text and links. All six public pages have their own canonical URL.
+- Chromium reported zero horizontal page overflow across the six public routes at 320, 390, 1044, and 1440 px in both themes.
+- The blog fix adjusts two low-contrast syntax colors and makes plain code blocks focusable. All 16 axe scans of the four articles passed on mobile and desktop in both themes. Keyboard scrolling and the focus outline passed in both themes. Static build, typecheck, three sitemap tests, and two focused blog browser tests passed. All eight HTML exports matched `bc5d533` for content and SEO.
+- A cold mobile Chromium run with 4× CPU slowdown and a 1.6 Mbps connection measured LCP of 1.07 s on the homepage, 0.96 s on the blog archive, and 1.79 s on the syntax-highlight article. CLS was zero on all three routes in this local run.
+- The first production deployment of `bc5d533` ran `npx next build` and skipped sitemap generation. After the Pages build command changed to `pnpm build` and the same commit was redeployed, both sitemap URLs returned HTTP 200 with XML. The index points to the child sitemap, which contains the same six unique public URLs as the local export. Production `robots.txt` advertises the sitemap index.
 
 ## Review merged work
 
