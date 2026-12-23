@@ -33,11 +33,21 @@ The approved candidate `32e6cc7` was squashed into `development`. Publishing req
 
 **Status · Complete on local `development`**
 
-The homepage route uses the supplied low-poly boat and harbor SVGs. The shoreline marker is shorter and scales with the pier in narrow gutters.
+The homepage route used the supplied low-poly boat and harbor SVGs. The shoreline marker was shortened to fit narrow gutters.
 
 Lint, typecheck, static export, three sitemap checks, and 40 Playwright tests passed. Chromium confirmed nine docking stops, clearance at 375, 768, 1280, and 1920 px, and the existing reverse and reduced-motion behavior. The before-and-after review covers both themes. All eight exported HTML files match the baseline for content, links, image references, and SEO metadata. The SVGs are the only additions to the public assets.
 
 The approved candidate `90f33f2` was squashed into `development`.
+
+## Phase 10 · Remove the homepage harbor route
+
+**Status · Complete on local `development`**
+
+The homepage boat, piers, shoreline marker, and scroll path were removed along with their code and SVGs. The résumé prefetch fix from Phase 8 is still in place.
+
+Lint, typecheck, the static build, three sitemap checks, and 40 Playwright tests passed. All eight exported HTML files match `a83d62e` for content, links, image references, and SEO metadata. In both themes, Chromium confirmed identical content geometry at 375, 768, 1280, and 1920 px and no requests for the removed artwork.
+
+The approved candidate `7f24a06` was squashed into `development`.
 
 ## Phase 4 evidence
 

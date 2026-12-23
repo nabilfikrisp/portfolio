@@ -30,10 +30,7 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <>
-      <div
-        id="portfolio-sections"
-        className="max-width-app flex w-full flex-col gap-10 py-6 sm:py-10"
-      >
+      <div className="max-width-app flex w-full flex-col gap-10 py-6 sm:py-10">
         <HeroSection />
         <ExperienceSection />
         <EducationSection />
