@@ -263,7 +263,7 @@ function drawPiers(
     );
 
     const highlight = document.createElementNS(SVG_NAMESPACE, "path");
-    const halfHeight = Math.min(35, height * 0.2);
+    const halfHeight = Math.min(14 * scale, height * 0.2);
     highlight.setAttribute(
       "d",
       `M ${deckEnd} ${y - halfHeight} v ${2 * halfHeight}`,
@@ -422,24 +422,15 @@ export function HarborRoute() {
           ref={pathRef}
           fill="none"
         />
-        <g id={pierId}>
-          <polygon
-            points="0,-4 1,-4 0.7,1"
-            fill="var(--my-accent-green)"
-          />
-          <polygon
-            points="1,-4 1,4 0.7,1"
-            fill="var(--my-feature)"
-          />
-          <polygon
-            points="0,-4 0.7,1 0,2"
-            fill="var(--my-work-rule)"
-          />
-          <polygon
-            points="0,2 0.7,1 1,4"
-            fill="var(--my-ink)"
-          />
-        </g>
+        {/* Normalize the pier's width so each dock fits its measured span. */}
+        <image
+          id={pierId}
+          href="/assets/harbor/pier.svg"
+          y="-10"
+          width="1"
+          height="20"
+          preserveAspectRatio="none"
+        />
       </defs>
       <use
         href={`#${routeId}`}
@@ -460,33 +451,14 @@ export function HarborRoute() {
         ref={boatRef}
         data-harbor-boat
       >
-        <polygon
-          points="0,-14 -9,3 -6,11"
-          fill="var(--my-ink)"
-        />
-        <polygon
-          points="0,-14 0,11 -6,11"
-          fill="var(--my-accent-green)"
-        />
-        <polygon
-          points="0,-14 9,3 6,11"
-          fill="var(--my-work-rule)"
-        />
-        <polygon
-          points="0,-14 6,11 0,11"
-          fill="var(--my-feature)"
-        />
-        <polygon
-          points="0,-9 -4,4 0,2"
-          fill="var(--my-surface)"
-        />
-        <polygon
-          points="0,-9 4,4 0,2"
-          fill="var(--my-ink)"
-        />
-        <polygon
-          points="-6,11 0,8 6,11"
-          fill="var(--my-ink)"
+        {/* The source bow points down, while the route expects it to point up. */}
+        <image
+          href="/assets/harbor/boat.svg"
+          x="-8"
+          y="-14.5"
+          width="16"
+          height="29"
+          transform="rotate(180)"
         />
       </g>
     </svg>

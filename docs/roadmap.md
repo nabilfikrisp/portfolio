@@ -29,6 +29,16 @@ The decorative homepage route docks at all eight main sections and Contact. The 
 
 The approved candidate `32e6cc7` was squashed into `development`. Publishing requires separate approval.
 
+## Phase 9 · Boat and pier artwork
+
+**Status · Complete on local `development`**
+
+The homepage route uses the supplied low-poly boat and harbor SVGs. The shoreline marker is shorter and scales with the pier in narrow gutters.
+
+Lint, typecheck, static export, three sitemap checks, and 40 Playwright tests passed. Chromium confirmed nine docking stops, clearance at 375, 768, 1280, and 1920 px, and the existing reverse and reduced-motion behavior. The before-and-after review covers both themes. All eight exported HTML files match the baseline for content, links, image references, and SEO metadata. The SVGs are the only additions to the public assets.
+
+The approved candidate `90f33f2` was squashed into `development`.
+
 ## Phase 4 evidence
 
 Follow the [development verification commands](workflow/verification.md#run-development-quality-checks) to reproduce these results on Node 24.

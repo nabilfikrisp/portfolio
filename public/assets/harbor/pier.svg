@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-68 -50 142 102" width="142" height="102">
+  <title>Low poly harbor</title>
+  <defs>
+    <g id="bollard" fill="currentColor" stroke="currentColor" stroke-width=".4" stroke-linejoin="round">
+      <polygon points="-6,-1 -2,-5 4,-4 6,2 2,7 -4,6" color="#14302E"/>
+      <polygon points="0,0 -4.8,-.8 -1.6,-4" color="#2F5B56"/>
+      <polygon points="0,0 -1.6,-4 3.2,-3.2" color="#3D6E68"/>
+      <polygon points="0,0 3.2,-3.2 4.8,1.6" color="#82BCAE"/>
+      <polygon points="0,0 4.8,1.6 1.6,5.6" color="#1B3B38"/>
+      <polygon points="0,0 1.6,5.6 -3.2,4.8" color="#21433F"/>
+      <polygon points="0,0 -3.2,4.8 -4.8,-.8" color="#284F4B"/>
+    </g>
+  </defs>
+  <ellipse cx="14" cy="6" rx="58" ry="40" fill="#14302E" opacity=".10"/>
+  <g fill="currentColor" stroke="currentColor" stroke-width=".4" stroke-linejoin="round">
+    <polygon points="34,-44 54,-38 68,-20 70,16 58,38 36,46 28,22 30,-20" color="#6FA699"/>
+    <polygon points="34,-44 54,-38 46,-18 30,-20" color="#B5D8CF"/>
+    <polygon points="54,-38 68,-20 46,-18" color="#9BCBBF"/>
+    <polygon points="68,-20 70,16 50,4 46,-18" color="#82BCAE"/>
+    <polygon points="30,-20 46,-18 50,4 28,22" color="#A8D1C6"/>
+    <polygon points="50,4 70,16 58,38 42,26" color="#619588"/>
+    <polygon points="28,22 50,4 42,26 36,46" color="#74AC9F"/>
+    <polygon points="36,46 42,26 58,38" color="#528175"/>
+    <polygon points="-58,14 40,14 40,21 -58,21" color="#14302E"/>
+    <polygon points="-57,-16 -46,-15 -46,0 -57,0" color="#EFE7DD"/>
+    <polygon points="-57,0 -46,0 -46,14 -57,15" color="#E0D5C8"/>
+    <polygon points="-45,-15 -34,-15 -34,0 -45,0" color="#E3D8CC"/>
+    <polygon points="-45,0 -34,0 -34,14 -45,14" color="#D3C6B7"/>
+    <polygon points="-33,-14 -22,-15 -22,0 -33,0" color="#F5EFE8"/>
+    <polygon points="-33,0 -22,0 -22,14 -33,13" color="#E8DFD4"/>
+    <polygon points="-21,-16 -10,-15 -10,0 -21,0" color="#DCD0C2"/>
+    <polygon points="-21,0 -10,0 -10,14 -21,15" color="#CBBDAD"/>
+    <polygon points="-9,-15 2,-15 2,0 -9,0" color="#EFE7DD"/>
+    <polygon points="-9,0 2,0 2,14 -9,14" color="#E0D5C8"/>
+    <polygon points="3,-14 14,-15 14,0 3,0" color="#E3D8CC"/>
+    <polygon points="3,0 14,0 14,14 3,13" color="#D3C6B7"/>
+    <polygon points="15,-16 26,-15 26,0 15,0" color="#F5EFE8"/>
+    <polygon points="15,0 26,0 26,14 15,15" color="#E8DFD4"/>
+    <polygon points="27,-15 38,-15 38,0 27,0" color="#DCD0C2"/>
+    <polygon points="27,0 38,0 38,14 27,14" color="#CBBDAD"/>
+    <polygon points="39,-14 40,-15 40,0 39,0" color="#EFE7DD"/>
+    <polygon points="39,0 40,0 40,14 39,13" color="#E0D5C8"/>
+  </g>
+  <use href="#bollard" x="-56" y="-17"/>
+  <use href="#bollard" x="-56" y="15"/>
+  <use href="#bollard" x="-14" y="-18"/>
+  <use href="#bollard" x="-14" y="16"/>
+  <use href="#bollard" x="28" y="-18"/>
+  <use href="#bollard" x="28" y="16"/>
+  <g fill="currentColor" stroke="currentColor" stroke-width=".4" stroke-linejoin="round">
+    <polygon points="44,-6 52,-12 60,-5 57,5 47,5" color="#14302E"/>
+    <polygon points="52,-3 47,-7 55,-9" color="#F8F5F2"/>
+    <polygon points="52,-3 55,-9 58,-1" color="#0BB3B3"/>
+    <polygon points="52,-3 58,-1 52,3" color="#078080"/>
+    <polygon points="52,-3 52,3 47,-7" color="#C9E4DD"/>
+    <circle cx="42" cy="-30" r="3" fill="#14302E" stroke="none"/>
+    <polygon points="42,-33 18,-30 42,-30" color="#0A9494"/>
+    <polygon points="42,-30 18,-30 42,-22" color="#066060"/>
+    <circle cx="-38" cy="-4" r="6" fill="none" stroke="#078080" stroke-width="2.6"/>
+    <circle cx="-38" cy="-4" r="2" fill="none" stroke="#066666" stroke-width="1.6"/>
+    <polygon points="4,-9 18,-9 18,5 4,5" color="#1F4441"/>
+    <polygon points="5,-8 17,-8 5,4" color="#82BCAE"/>
+    <polygon points="17,-8 17,4 5,4" color="#6AA396"/>
+  </g>
+</svg>
