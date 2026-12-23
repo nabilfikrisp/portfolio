@@ -25,26 +25,25 @@ export function HeroSection({ className }: HeroSectionProps) {
       </p>
 
       <div className="border-my-rule mt-4 flex flex-wrap items-center justify-between gap-x-5 gap-y-3 border-t pt-3 sm:mt-7 sm:pt-5">
-        <div className="flex items-center gap-3">
+        <div className="flex min-w-0 items-center gap-3">
           <img
             src={PROFILE_PICTURE_URL}
             alt="profile-picture"
             title="Profile Picture"
             width={96}
             height={96}
-            className="aspect-square w-[clamp(48px,5vw,68px)] rounded-none rounded-ee-[clamp(12px,1.6vw,19px)] object-cover"
+            className="aspect-square w-[clamp(48px,5vw,68px)] shrink-0 rounded-none rounded-ee-[clamp(12px,1.6vw,19px)] object-cover"
           />
-          <div>
-            <p className="text-my-ink font-heading text-[clamp(18px,2.15vw,25px)] leading-[1.1] font-[680] tracking-tight">
-              nabilfikrisp
+          <div className="text-my-subtle min-w-0 text-[0.8125rem] leading-[1.4]">
+            <p className="text-my-ink font-heading text-[clamp(16px,2vw,22px)] leading-[1.18] font-[680] tracking-tight">
+              Muhammad Nabil Fikri Sudjarpadi Putra
             </p>
-            <p className="text-my-subtle mt-1 text-[0.765rem] leading-[1.4]">
-              South Jakarta, DKI Jakarta, Indonesia
-            </p>
+            <p className="mt-0.5 font-medium">nabilfikrisp</p>
+            <p>South Jakarta, DKI Jakarta, Indonesia</p>
           </div>
         </div>
 
-        <ul className="flex items-center gap-1.75">
+        <ul className="flex flex-wrap items-center gap-1.75">
           <li>
             <Link
               href={RESUME_LINK}
