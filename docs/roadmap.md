@@ -21,6 +21,14 @@ Last updated 2026-12-23
 | 6 · Design implementation          | Complete | The approved homepage and combined résumé content were verified locally and merged through `67fa349`.                            |
 | 7 · Final verification             | Complete | Local verification and production sitemap checks passed. The approved blog accessibility fix is in `development`.                |
 
+## Phase 8 · Homepage harbor route
+
+**Status · Complete on local `development`**
+
+The decorative homepage route docks at all eight main sections and Contact. The widths reviewed were 375, 768, 1280, and 1920 px. The narrow layouts use a single gutter. Chromium checks covered clearance, docking and reversing, reduced motion, resizing, and content expansion. The static export matches `development` at `c23a521` for content, links, assets, and SEO metadata. The browser also confirmed that disabling résumé PDF prefetch removes the failed App Router request.
+
+The approved candidate `32e6cc7` was squashed into `development`. Publishing requires separate approval.
+
 ## Phase 4 evidence
 
 Follow the [development verification commands](workflow/verification.md#run-development-quality-checks) to reproduce these results on Node 24.

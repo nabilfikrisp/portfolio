@@ -47,6 +47,7 @@ export function HeroSection({ className }: HeroSectionProps) {
           <li>
             <Link
               href={RESUME_LINK}
+              prefetch={false}
               target="_blank"
               rel="noopener noreferrer"
               className="bg-my-accent-green text-my-action-foreground focus-visible:outline-my-focus inline-flex min-h-12 items-center justify-center gap-2 rounded-none rounded-ee-xl px-4 font-[750] underline-offset-4 hover:underline focus-visible:outline-3 focus-visible:outline-offset-3"
