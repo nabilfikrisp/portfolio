@@ -1,8 +1,10 @@
 import { expect, test, type Page } from "@playwright/test";
 
-/** The homepage masthead collapses its links into a menu below 620px. */
+/** The editorial masthead collapses its links into a menu below 620px. */
 async function revealSiteNav(page: Page) {
-  const summary = page.locator("nav[aria-label='Main'] summary");
+  const summary = page.locator(
+    "nav[aria-label='Main'] details:not([open]) > summary",
+  );
   if (await summary.isVisible()) {
     await summary.click();
   }
@@ -57,6 +59,14 @@ test("opens published articles from the blog index", async ({ page }) => {
         cover.evaluate((image) => (image as HTMLImageElement).naturalWidth),
       )
       .toBeGreaterThan(0);
+    expect(
+      await page.evaluate(
+        () =>
+          document.documentElement.scrollWidth -
+          document.documentElement.clientWidth,
+      ),
+    ).toBeLessThanOrEqual(1);
+    await revealSiteNav(page);
     await page
       .getByRole("navigation")
       .getByRole("link", { name: "Blog" })

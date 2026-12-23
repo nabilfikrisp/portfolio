@@ -1,7 +1,5 @@
 import { expect, test } from "@playwright/test";
 
-test.use({ javaScriptEnabled: false });
-
 const caseTitles = [
   "Automating certificates on toeps.id",
   "Resolving Bank BTN's BaaS integration defects",
@@ -18,9 +16,12 @@ test("loads the first case study open and keeps the rest in order", async ({
   await expect(studies.getByRole("heading", { level: 3 })).toHaveText(
     caseTitles,
   );
-  await expect(studies.locator("details[open]")).toHaveCount(1);
+  await expect(studies.locator('button[aria-expanded="true"]')).toHaveCount(1);
   const first = studies.getByRole("article", { name: caseTitles[0] });
-  await expect(first.locator("details")).toHaveAttribute("open", "");
+  await expect(first.getByRole("button")).toHaveAttribute(
+    "aria-expanded",
+    "true",
+  );
   await expect(
     first.getByText("Generating certificates took manual work."),
   ).toBeVisible();
@@ -34,7 +35,7 @@ test("loads the first case study open and keeps the rest in order", async ({
   );
 });
 
-test("switches the open case study in place without JavaScript", async ({
+test("switches the open case study in place with keyboard controls", async ({
   page,
 }) => {
   await page.goto("/");
@@ -42,18 +43,24 @@ test("switches the open case study in place without JavaScript", async ({
   const studies = page.getByRole("region", { name: "Case Studies" });
   const bank = studies.getByRole("article", { name: caseTitles[1] });
   const mentoring = studies.getByRole("article", { name: caseTitles[3] });
-  const mentoringTrigger = mentoring.locator("summary");
+  const mentoringTrigger = mentoring.getByRole("button");
 
-  await expect(bank.getByText("~300 defects", { exact: true })).toBeHidden();
-  await bank.locator("summary").click();
+  await expect(bank.locator(".portfolio-disclosure")).toHaveAttribute(
+    "inert",
+    "",
+  );
+  await bank.getByRole("button").click();
   await expect(bank.getByText("~300 defects", { exact: true })).toBeVisible();
   await mentoringTrigger.press("Enter");
 
-  await expect(bank.getByText("~300 defects", { exact: true })).toBeHidden();
+  await expect(bank.locator(".portfolio-disclosure")).toHaveAttribute(
+    "inert",
+    "",
+  );
   await expect(mentoring.getByText("4.8/5", { exact: true })).toBeVisible();
   await expect(mentoring.getByText(/I mentored 23 students/)).toBeVisible();
   await expect(mentoringTrigger).toBeFocused();
-  await expect(studies.locator("details[open]")).toHaveCount(1);
+  await expect(studies.locator('button[aria-expanded="true"]')).toHaveCount(1);
   const frame = mentoring.locator("[data-portfolio-frame]");
   await expect(frame).toBeVisible();
   await expect(frame).toHaveCSS("background-color", "rgb(169, 217, 208)");
@@ -63,10 +70,12 @@ test("switches the open case study in place without JavaScript", async ({
   );
   await expect(page).toHaveURL(url);
   await expect(
-    page.getByRole("region", { name: "Projects" }).locator("details[open]"),
+    page
+      .getByRole("region", { name: "Projects" })
+      .locator('button[aria-expanded="true"]'),
   ).toHaveCount(1);
 
   await mentoringTrigger.press("Space");
-  await expect(mentoring.getByText("4.8/5", { exact: true })).toBeHidden();
-  await expect(studies.locator("details[open]")).toHaveCount(0);
+  await expect(mentoring.getByText("4.8/5", { exact: true })).toBeVisible();
+  await expect(studies.locator('button[aria-expanded="true"]')).toHaveCount(1);
 });

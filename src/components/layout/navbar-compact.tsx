@@ -10,7 +10,12 @@ import type { NavLink } from "./nav-links";
  * closing after following a link or clicking outside, and Escape returning
  * focus to the summary.
  */
-export function CompactNav({ links }: { links: ReadonlyArray<NavLink> }) {
+interface CompactNavProps {
+  links: ReadonlyArray<NavLink>;
+  activeHref?: string;
+}
+
+export function CompactNav({ links, activeHref }: CompactNavProps) {
   const detailsRef = useRef<HTMLDetailsElement>(null);
 
   useEffect(() => {
@@ -56,9 +61,7 @@ export function CompactNav({ links }: { links: ReadonlyArray<NavLink> }) {
       ref={detailsRef}
       className="compact-nav group relative min-[620px]:hidden"
     >
-      <summary
-        className="focus-visible:outline-my-focus text-my-ink flex min-h-11 cursor-pointer list-none items-center rounded-none rounded-ee-[11px] px-2.25 text-[0.875rem] font-bold group-open:bg-my-accent-green group-open:text-my-action-foreground focus-visible:outline-3 focus-visible:outline-offset-3 [&::-webkit-details-marker]:hidden"
-      >
+      <summary className="focus-visible:outline-my-focus text-my-ink group-open:bg-my-accent-green group-open:text-my-action-foreground flex min-h-11 cursor-pointer list-none items-center rounded-none rounded-ee-[11px] px-2.25 text-[0.875rem] font-bold focus-visible:outline-3 focus-visible:outline-offset-3 [&::-webkit-details-marker]:hidden">
         Menu
       </summary>
       <div className="bg-my-surface border-my-rule absolute inset-e-0 top-[calc(100%+5px)] z-20 min-w-38 rounded-none border px-2.5 py-0.75">
@@ -66,7 +69,8 @@ export function CompactNav({ links }: { links: ReadonlyArray<NavLink> }) {
           <Link
             key={link.href}
             href={link.href}
-            className="text-my-ink focus-visible:outline-my-focus flex min-h-11 items-center text-[0.875rem] font-bold underline-offset-4 hover:underline focus-visible:outline-3 focus-visible:outline-offset-3"
+            aria-current={link.href === activeHref ? "location" : undefined}
+            className="text-my-ink focus-visible:outline-my-focus flex min-h-11 items-center text-[0.875rem] font-bold underline-offset-4 hover:underline focus-visible:outline-3 focus-visible:outline-offset-3 aria-[current=location]:underline"
           >
             {link.label}
           </Link>

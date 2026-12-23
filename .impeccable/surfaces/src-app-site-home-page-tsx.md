@@ -34,5 +34,5 @@ Use the [homepage content notes](../../docs/design/homepage-content.md) to combi
 The [approved section mockup](../../docs/design/homepage-sections-approved.html) updates the homepage navigation, Skills index, Projects list, and contact footer. It shows a shortened Experience sample to keep the review focused.
 
 - Keep a single rail for work experience and give Education its own section immediately afterward. Datacakra stays fully expanded. Later roles keep their descriptions and metadata visible and disclose just the bullets.
-- Projects and Case Studies keep a fixed order. The first item in each section starts open. Opening another item closes the previous one in that section and highlights the new row. The tinted frame slides between the two rows when motion is enabled. Project descriptions and external links remain visible next to their own item.
+- Projects and Case Studies keep a fixed order and exactly one item open in each section. The first item starts open. Opening another item slides the tinted frame to the new row when motion is enabled. Expanded project cards show the title, description, action row, wrapping tech stack, and edge-to-edge screenshot in that order.
 - Keep the homepage contact footer readable in both themes. Use a dark surface and light text and links in dark mode.

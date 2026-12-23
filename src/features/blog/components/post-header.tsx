@@ -18,23 +18,23 @@ export function PostHeader({
   date,
 }: PostHeaderProps) {
   return (
-    <>
+    <header className="blog-article-header">
       <PostTitle>{title}</PostTitle>
-      <div className="mb-6 sm:mx-0 md:mb-12">
+      <div className="blog-cover">
         <CoverImage
           title={title}
           src={coverImage}
         />
       </div>
-      <div className="b mb-4 md:mb-6">
+      <div className="blog-author">
         <Avatar
           name={author.name}
           picture={author.picture}
         />
       </div>
-      <div className="font-heading mb-4 text-lg font-semibold md:mb-6">
+      <div className="blog-article-date">
         <DateFormatter dateString={date} />
       </div>
-    </>
+    </header>
   );
 }

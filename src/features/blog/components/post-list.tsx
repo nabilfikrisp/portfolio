@@ -10,23 +10,21 @@ interface Props {
 export function PostList({ posts }: Props) {
   return posts.map((post) => (
     <article
-      className="border-my-accent-green/20 mb-4 border-b pb-4"
+      className="blog-post-row"
       key={post.slug}
     >
-      <div className="text-my-paragraph mb-2 text-sm font-medium">
+      <div className="blog-post-date">
         <DateFormatter dateString={post.date} />
       </div>
-      <h2 className="text-my-headline mb-3 text-xl leading-tight font-semibold tracking-tight md:text-2xl">
+      <h3 className="blog-post-title">
         <Link
           href={getPostPath(post.slug)}
-          className="hover:text-my-accent-green transition-colors duration-300"
+          className="blog-title-link"
         >
           {post.title}
         </Link>
-      </h2>
-      <p className="text-my-paragraph text-sm leading-relaxed md:text-base">
-        {post.excerpt}
-      </p>
+      </h3>
+      <p className="blog-post-excerpt">{post.excerpt}</p>
     </article>
   ));
 }

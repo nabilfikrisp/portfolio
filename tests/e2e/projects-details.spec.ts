@@ -18,15 +18,21 @@ test("keeps project summaries in order and opens the first project's details", a
   await expect(projects.getByRole("heading", { level: 3 })).toHaveText(
     projectTitles,
   );
-  await expect(projects.locator("details[open]")).toHaveCount(1);
+  await expect(projects.locator('button[aria-expanded="true"]')).toHaveCount(1);
   const first = projects.getByRole("article", { name: "toeps.id" });
-  await expect(first.locator("details")).toHaveAttribute("open", "");
+  await expect(first.getByRole("button")).toHaveAttribute(
+    "aria-expanded",
+    "true",
+  );
   await expect(
     first.getByRole("img", { name: "toeps.id screenshot" }),
   ).toBeVisible();
 
   const yoga = projects.getByRole("article", { name: "Yoga GNN" });
-  await expect(yoga.locator("details")).not.toHaveAttribute("open");
+  await expect(yoga.getByRole("button")).toHaveAttribute(
+    "aria-expanded",
+    "false",
+  );
   await expect(yoga.getByRole("link", { name: "View Live" })).toHaveAttribute(
     "href",
     "https://yoga-gnn-nabilfikrisp.vercel.app/",
@@ -45,49 +51,48 @@ test("uses one in-place project frame without changing order or focus", async ({
   const projects = page.getByRole("region", { name: "Projects" });
   const first = projects.getByRole("article", { name: "toeps.id" });
   const yoga = projects.getByRole("article", { name: "Yoga GNN" });
-  const details = yoga.locator("details");
-  const trigger = yoga.locator("summary");
+  const details = yoga.getByRole("button");
+  const trigger = yoga.getByRole("button");
   const thesis = yoga.getByText(
     "Thesis: Implementation of Graph Neural Network in Yoga Pose Classification System",
   );
 
-  await expect(thesis).toBeHidden();
+  await expect(yoga.locator(".portfolio-disclosure")).toHaveAttribute(
+    "inert",
+    "",
+  );
   await trigger.evaluate((element) =>
     element.scrollIntoView({ block: "center" }),
   );
   await trigger.focus();
-  const triggerTopBefore = await trigger.evaluate(
-    (element) => element.getBoundingClientRect().top,
-  );
   await trigger.press("Enter");
 
-  await expect(details).toHaveAttribute("open", "");
+  await expect(details).toHaveAttribute("aria-expanded", "true");
   await expect(thesis).toBeVisible();
   await expect(yoga.getByText("2024", { exact: true })).toBeVisible();
-  await expect(
-    yoga.getByText("React, TypeScript, Tailwind CSS, Python (Flask, PyTorch)"),
-  ).toBeVisible();
+  await expect(yoga.getByRole("list")).toHaveText(
+    "ReactTypeScriptTailwind CSSPython (Flask, PyTorch)",
+  );
   await expect(
     yoga.getByRole("img", { name: "Yoga GNN screenshot" }),
   ).toHaveAttribute("src", /yoga-gnn\.png$/);
   await expect(trigger).toBeFocused();
-  await expect(first.locator("details")).not.toHaveAttribute("open");
-  await expect(projects.locator("details[open]")).toHaveCount(1);
+  await expect(first.getByRole("button")).toHaveAttribute(
+    "aria-expanded",
+    "false",
+  );
+  await expect(projects.locator('button[aria-expanded="true"]')).toHaveCount(1);
   await expect(yoga.locator("[data-portfolio-frame]")).toBeVisible();
   await expect(first.locator("[data-portfolio-frame]")).toBeHidden();
   await expect(projects.getByRole("heading", { level: 3 })).toHaveText(
     projectTitles,
   );
   await expect(page).toHaveURL(url);
-  const triggerTopAfter = await trigger.evaluate(
-    (element) => element.getBoundingClientRect().top,
-  );
-  expect(Math.abs(triggerTopAfter - triggerTopBefore)).toBeLessThanOrEqual(2);
-
+  await expect(trigger).toHaveAttribute("aria-disabled", "true");
   await trigger.press("Space");
-  await expect(details).not.toHaveAttribute("open");
-  await expect(thesis).toBeHidden();
-  await expect(projects.locator("details[open]")).toHaveCount(0);
+  await expect(details).toHaveAttribute("aria-expanded", "true");
+  await expect(thesis).toBeVisible();
+  await expect(projects.locator('button[aria-expanded="true"]')).toHaveCount(1);
 });
 
 test("slides the active frame in both sections and respects reduced motion", async ({
@@ -125,24 +130,35 @@ test("slides the active frame in both sections and respects reduced motion", asy
     const firstFrame = first.locator("[data-portfolio-frame]");
     const nextFrame = next.locator("[data-portfolio-frame]");
 
-    await next.locator("summary").click();
+    await expect(next.locator(".portfolio-disclosure")).toHaveCSS(
+      "transition-duration",
+      "0.5s",
+    );
+    await expect(next.locator(".portfolio-disclosure")).toHaveCSS(
+      "transition-timing-function",
+      "cubic-bezier(0.16, 1, 0.3, 1)",
+    );
+    await next.getByRole("button").click();
     await expect(nextFrame).toHaveAttribute(
       "data-tested-motion",
-      /^translateY\(-[\d.]+px\) scaleY/,
+      /^translateY\(-[\d.]+px\)$/,
     );
     await expect(firstFrame).toBeHidden();
 
-    await first.locator("summary").press("Enter");
+    await first.getByRole("button").press("Enter");
     await expect(firstFrame).toHaveAttribute(
       "data-tested-motion",
-      /^translateY\([\d.]+px\) scaleY/,
+      /^translateY\([\d.]+px\)$/,
     );
   }
 
   await page.emulateMedia({ reducedMotion: "reduce" });
   const yoga = page.getByRole("article", { name: "Yoga GNN" });
-  await yoga.locator("summary").click();
-  await expect(yoga.locator("details")).toHaveAttribute("open", "");
+  await yoga.getByRole("button").click();
+  await expect(yoga.getByRole("button")).toHaveAttribute(
+    "aria-expanded",
+    "true",
+  );
   const yogaFrame = yoga.locator("[data-portfolio-frame]");
   await expect(yogaFrame).toBeVisible();
   await expect(yogaFrame).not.toHaveAttribute("data-tested-motion");
@@ -205,4 +221,62 @@ test("opens and closes the compact menu with the keyboard on narrow screens", as
   await menu.getByRole("link", { name: "Projects" }).click();
   await expect(menu).not.toHaveAttribute("open");
   await expect(page).toHaveURL(/#projects-section$/);
+});
+
+test("keeps project actions together and screenshots flush at review widths", async ({
+  page,
+}) => {
+  for (const width of [1044, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    const yoga = page.getByRole("article", { name: "Yoga GNN" });
+    await yoga.getByRole("button").click();
+    const geometry = await yoga.evaluate((article) => {
+      const rect = article.getBoundingClientRect();
+      const image = article.querySelector("img")!;
+      const imageRect = image.getBoundingClientRect();
+      const actions = Array.from(article.querySelectorAll("a, button")).map(
+        (control) => {
+          const box = control.getBoundingClientRect();
+          return { top: box.top, height: box.height };
+        },
+      );
+      const panel = article.querySelector(".portfolio-disclosure")!;
+      const list = article.querySelector("ul")!;
+      return {
+        actions,
+        left: imageRect.left - rect.left,
+        right: rect.right - imageRect.right,
+        bottom: rect.bottom - imageRect.bottom,
+        ratio: imageRect.width / imageRect.height,
+        position: getComputedStyle(image).objectPosition,
+        transition: getComputedStyle(panel).transitionDuration,
+        overflow: document.documentElement.scrollWidth > innerWidth,
+        stack: {
+          row: getComputedStyle(list).rowGap,
+          column: getComputedStyle(list).columnGap,
+        },
+      };
+    });
+    expect(geometry.actions).toHaveLength(3);
+    expect(new Set(geometry.actions.map((action) => action.top)).size).toBe(1);
+    expect(geometry.actions.every((action) => action.height >= 44)).toBe(true);
+    expect(geometry.left).toBe(0);
+    expect(geometry.right).toBe(0);
+    expect(geometry.bottom).toBe(0);
+    expect(geometry.ratio).toBeCloseTo(width === 390 ? 4 / 3 : 29 / 10, 2);
+    expect(geometry.position).toBe(width === 390 ? "22% 0%" : "50% 0%");
+    expect(geometry.transition).toBe("0s");
+    expect(geometry.stack).toEqual({ row: "4px", column: "24px" });
+    expect(geometry.overflow).toBe(false);
+    const trigger = yoga.getByRole("button");
+    await expect(trigger).toHaveAttribute("type", "button");
+    await expect(trigger).toHaveAttribute(
+      "aria-controls",
+      "project-yoga-gnn-details",
+    );
+    await expect(yoga.locator(".portfolio-disclosure")).not.toHaveAttribute(
+      "inert",
+    );
+  }
 });

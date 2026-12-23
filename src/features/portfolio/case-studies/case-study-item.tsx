@@ -15,7 +15,6 @@ export function CaseStudyItem({
       titleId={`case-study-${caseStudy.id}`}
       title={caseStudy.title}
       detailsLabel="Case details"
-      groupName="portfolio-case-studies"
       openByDefault={openByDefault}
     >
       <dl>

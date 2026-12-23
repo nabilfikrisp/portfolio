@@ -7,7 +7,7 @@ interface Props {
 export function PostBody({ content }: Props) {
   return (
     <div
-      className="markdown"
+      className="markdown blog-prose"
       dangerouslySetInnerHTML={{ __html: content }}
     />
   );

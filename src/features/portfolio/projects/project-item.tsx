@@ -1,4 +1,3 @@
-import { cn } from "@/lib/utils";
 import { PortfolioItem } from "../portfolio-item";
 import { formatProjectStack } from "./format-stack";
 import { ProjectLinks } from "./project-links";
@@ -15,41 +14,39 @@ export function ProjectItem({ project, openByDefault }: ProjectItemProps) {
       titleId={`project-${project.id}`}
       title={project.title}
       detailsLabel="Project details"
-      groupName="portfolio-projects"
+      layout="project"
       openByDefault={openByDefault}
-      overview={
-        <>
-          <p className="mt-1.5 text-[0.9rem]">{project.description}</p>
-          <ProjectLinks
-            liveUrl={project.liveUrl}
-            sourceCodeUrl={project.sourceCodeUrl}
-          />
-        </>
+      overview={<p className="mt-1.5 text-[0.9rem]">{project.description}</p>}
+      actions={
+        <ProjectLinks
+          liveUrl={project.liveUrl}
+          sourceCodeUrl={project.sourceCodeUrl}
+        />
       }
     >
-      <div
-        className={cn(
-          "border-my-work-rule grid gap-3 border-t py-3 sm:gap-5",
-          project.imageUrl && "sm:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]",
-        )}
-      >
-        {project.imageUrl && (
-          <img
-            src={project.imageUrl}
-            alt={`${project.title} screenshot`}
-            title={project.title}
-            width={960}
-            height={540}
-            loading="lazy"
-            className="aspect-[2.9/1] w-full object-cover object-top sm:h-full sm:min-h-36.5"
-          />
-        )}
-        <div>
-          {project.titleNote && <p>{project.titleNote}</p>}
-          {project.subtitle && <p>{project.subtitle}</p>}
-          <p>{formatProjectStack(project.skills)}</p>
-        </div>
+      <div className="px-3 pb-4 sm:px-5 sm:pb-5">
+        <ul
+          aria-label="Tech stack"
+          className="text-my-work-ink flex list-none flex-wrap gap-x-6 gap-y-1 dark:text-[#b5d8d1]"
+        >
+          {formatProjectStack(project.skills).map((name) => (
+            <li key={name}>{name}</li>
+          ))}
+        </ul>
+        {project.titleNote && <p className="mt-3">{project.titleNote}</p>}
+        {project.subtitle && <p>{project.subtitle}</p>}
       </div>
+      {project.imageUrl && (
+        <img
+          src={project.imageUrl}
+          alt={`${project.title} screenshot`}
+          title={project.title}
+          width={960}
+          height={540}
+          loading="lazy"
+          className="block aspect-4/3 w-full object-cover object-[22%_top] sm:aspect-29/10 sm:object-top"
+        />
+      )}
     </PortfolioItem>
   );
 }

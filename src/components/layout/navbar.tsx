@@ -1,17 +1,22 @@
 import { ThemeToggle } from "@/components/theme/theme-toggle";
-import { EDITORIAL_NAV_LINKS } from "./nav-links";
-import { CompactNav } from "./navbar-compact";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
+import { EDITORIAL_NAV_LINKS } from "./nav-links";
+import { CompactNav } from "./navbar-compact";
 
 interface NavbarProps {
-  /** `editorial` renders the approved homepage masthead; other routes keep the baseline header. */
+  /** `editorial` shares the approved masthead across the homepage and blog. */
   variant?: "baseline" | "editorial";
+  /** Blog routes link back to homepage sections and mark the archive active. */
+  section?: "home" | "blog";
 }
 
-export function Navbar({ variant = "baseline" }: NavbarProps) {
+export function Navbar({
+  variant = "baseline",
+  section = "home",
+}: NavbarProps) {
   if (variant === "editorial") {
-    return <EditorialNavbar />;
+    return <EditorialNavbar section={section} />;
   }
 
   return (
@@ -52,7 +57,14 @@ export function Navbar({ variant = "baseline" }: NavbarProps) {
   );
 }
 
-function EditorialNavbar() {
+function EditorialNavbar({ section }: { section: "home" | "blog" }) {
+  const links =
+    section === "blog"
+      ? EDITORIAL_NAV_LINKS.map((link) => ({
+          ...link,
+          href: link.href.startsWith("#") ? `/${link.href}` : link.href,
+        }))
+      : EDITORIAL_NAV_LINKS;
   return (
     <header
       data-site-header
@@ -63,18 +75,23 @@ function EditorialNavbar() {
         className="max-width-app flex min-h-[61px] items-center gap-3.5"
       >
         <Link
-          href="#page-top"
-          className="text-my-ink font-heading focus-visible:outline-my-focus mr-auto text-[23px] leading-none font-[650] tracking-[-0.035em] focus-visible:outline-3 focus-visible:outline-offset-3 hover:cursor-pointer not-motion-safe:hover:underline"
+          href={section === "blog" ? "/" : "#page-top"}
+          className="text-my-ink font-heading focus-visible:outline-my-focus mr-auto text-[23px] leading-none font-[650] tracking-[-0.035em] hover:cursor-pointer not-motion-safe:hover:underline focus-visible:outline-3 focus-visible:outline-offset-3"
         >
           nabilfikrisp
         </Link>
 
         <ul className="hidden items-center gap-[clamp(12px,2.3vw,30px)] min-[620px]:flex">
-          {EDITORIAL_NAV_LINKS.map((link) => (
+          {links.map((link) => (
             <li key={link.href}>
               <Link
                 href={link.href}
-                className="text-my-ink focus-visible:outline-my-focus flex min-h-11 items-center text-[0.875rem] font-bold underline-offset-4 hover:underline focus-visible:outline-3 focus-visible:outline-offset-3"
+                aria-current={
+                  section === "blog" && link.href === "/blogs"
+                    ? "location"
+                    : undefined
+                }
+                className="text-my-ink focus-visible:outline-my-focus flex min-h-11 items-center text-[0.875rem] font-bold underline-offset-4 hover:underline focus-visible:outline-3 focus-visible:outline-offset-3 aria-[current=location]:underline"
               >
                 {link.label}
               </Link>
@@ -82,7 +99,10 @@ function EditorialNavbar() {
           ))}
         </ul>
 
-        <CompactNav links={EDITORIAL_NAV_LINKS} />
+        <CompactNav
+          links={links}
+          activeHref={section === "blog" ? "/blogs" : undefined}
+        />
 
         <ThemeToggle variant="editorial" />
       </nav>

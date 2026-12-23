@@ -32,6 +32,7 @@ Follow the [development verification commands](workflow/verification.md#run-deve
 
 ## Review merged work
 
+- **Editorial blog and expanded project cards** — Squashed together into local `development`. The archive and articles share the homepage's editorial design and retain their published content, URLs, and SEO metadata. Expanded project cards have edge-to-edge screenshots, and Projects and Case Studies each keep one card open.
 - **Inline portfolio details** — Squashed into `development` at `9e5364b` and fast-forwarded into local `main`. Projects and Case Studies keep their order and open one detail at a time. The active frame slides between rows and updates immediately when reduced motion is enabled. Lint, typecheck, static export, sitemap, and 14 focused desktop and mobile browser checks passed.
 - **Homepage update** — Squashed into `development` at `0676818` and fast-forwarded into local `main` with the Case Studies update. The update aligns homepage SEO and Experience summaries, adds skill entries and credential link icons, and introduces the continuous editorial background. The new résumé is linked from the homepage, with the original PDF URL still served. Lint, typecheck, static export, sitemap tests, and focused browser checks passed.
 - **Case Studies** — The four selectable case studies reached local `development` through `334eb90`. The static export and focused desktop and mobile interaction checks passed.

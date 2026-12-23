@@ -4,8 +4,8 @@ Include this guide in worker briefs. Read it alongside the [portfolio rules](../
 
 - DeepSeek Flash on Pi has a 100k context window in this setup. Give each worker one focused outcome, the affected paths, the constraints, and the checks that matter.
 - Point to files and line ranges. Read targeted excerpts and cap command output. Keep full lockfiles, generated files, embedded base64 assets, and long logs out of the worker context. Give workers a short written brief for mockups.
-- Keep the handoff short. Record what changed, the checks that ran, and any blocker. After compaction, resume from the working diff and those notes.
-- Check the behavior that changed. Reuse passing results for unaffected areas and avoid repeating full builds or unrelated suites during review.
+- Assign one owner for the [final checks](verification.md#review-before-the-final-checks). Collect review findings and fix them together before the final build. Reuse passing results while their inputs still match.
+- Keep the handoff short. Record the candidate commit or diff, what changed, the commands and results, and any blocker. Share only relevant failure excerpts. After compaction, resume from the working diff and those notes.
 - Use [Conventional Commits](review-and-merge.md) and get approval before merging.
 
 ## Image review
